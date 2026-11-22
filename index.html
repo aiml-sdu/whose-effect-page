@@ -1223,7 +1223,8 @@ function makeAngle(host) {
 /* ---------------------------------------------------------------- the map of the running example */
 function makeMap(host) {
   const M = D.map, regs = M.regions, clean = s => s.replace("<|endoftext|>", "").replace(/\n/g, " ").trim();
-  const head = regs.map(r => { const s = clean(M.base[r]); const w = s.split(" "); return r === regs[regs.length - 1] ? `…${w[w.length - 1]}` : s; });
+  // each column is named by the word its cell sits at, the region's last, as in the paper's figures (the region in full on hover)
+  const head = regs.map(r => clean(M.base[r]).split(/\s+/).pop());
   const layers = [...M.layers].reverse();
     const Q = [["ce", "cross-entropy DAS"], ["sqG", "DAS, squared error aimed at G"], ["sqT", "DAS, squared error aimed at T"],
     ["cdas", "DAS, divergence of CDAS"], ["eff", "DAS, mean-effect objective"], ["dom", "difference of means, untrained"],
@@ -1268,7 +1269,7 @@ function makeMap(host) {
     mapBox.innerHTML = "";
     const g = H("div", { class: "map", style: `grid-template-columns: 58px repeat(${regs.length}, minmax(0, 1fr))` });
     g.appendChild(H("div", { class: "h" }, "layer"));
-    head.forEach((h, i) => g.appendChild(H("div", { class: "h", title: clean(M.base[regs[i]]) }, `“${h}”`)));
+    head.forEach((h, i) => g.appendChild(H("div", { class: "h", title: clean(M.base[regs[i]]).replace(/\s+/g, " ") }, `“${h}”`)));
     layers.forEach(L => {
       g.appendChild(H("div", { class: "rl" }, L === 23 ? "readout" : `${L}`));
       regs.forEach(r => {
