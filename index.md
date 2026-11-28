@@ -28,7 +28,7 @@ Our running example is Qwen2.5-0.5B reading a short movie review, and the answer
 | Maximum effect, a search over directions | 3.24 T |
 | Ceiling on the test pairs | 3.40 T |
 
-*Figure.* Means over the 100 test pairs. Effects on this page are in units of *T*, the total effect. Blue is what the network itself does, orange what a learned direction does, and teal a direction that is not trained. The maximum effect is the largest effect a search over directions finds, and the ceiling is the top eigenvalue on the test pairs. From the angle on the training pairs alone, the toy above predicts a ceiling of 3.14 *T* before any training, near the maximum effect.
+*Figure.* Means over the 100 test pairs. Effects on this page are in units of *T*, the total effect. Blue is what the network itself does, orange what a learned direction does, and teal a direction that is not trained. The maximum effect is the effect on the test pairs of the best direction that a search on the training pairs finds, and the ceiling is the top eigenvalue on the test pairs. The first is a cautious and the second a generous estimate of how far one direction can climb ([Proposition 6](#thm-bracket)). From the angle on the training pairs alone, the toy above predicts a ceiling of 3.14 *T* before any training, near the maximum effect.
 
 The whole state holds everything the direction holds. Whose effect, then, is the excess?
 
@@ -50,11 +50,11 @@ Training picks a point on this curve. An objective that keeps rewarding effect, 
 
 ## Fourteen models, only the objective changed
 
-We trained DAS at the readout of fourteen models on 1168 cases, changing only the objective. Cross-entropy lies above *T* in 1096 of the 1124 cases with room, and the squared error aimed at *T* lands within a median of 3.0% of *T*.
+We trained DAS at the readout of fourteen models on 1168 cases, changing only the objective. Cross-entropy lies above *T* in 1096 of the 1124 cases with room, and the squared error aimed at *T* lands within a median of 3.0% of *T*. Nor does the excess depend on rank one. In the two-label cases, from rank 2 to 64, cross-entropy DAS keeps 0.97–1.01 of its rank-one effect, since under one shared readout direction every rank below the state's dimension has the same ceiling.
 
 *An interactive figure on the web page.*
 
-*Figure.* The maximum effect is the largest effect a search over directions finds.
+*Figure.* The maximum effect is the effect on the test pairs of the best direction that a search on the training pairs finds.
 
 ## One angle predicts the ceiling
 
@@ -70,7 +70,7 @@ Away from the readout, copying one cell no longer gives *T*, so the reference is
 
 *An interactive figure on the web page.*
 
-*Figure.* The running example's map. Hatched cells are off-route, where whole-state patching shows no significant positive effect and DAS still moves the answer, further than *G**. The mean-effect objective rewards the mean effect itself.
+*Figure.* The running example's map. Hatched cells are off-route, where *G** shows no significant positive effect and DAS still moves the answer, further than *G**. The mean-effect objective rewards the mean effect itself.
 
 ## Through attention
 
@@ -99,13 +99,13 @@ oe.report(layer=6, region=1, direction=d, context=ctx)
 
 ## Whose effect it is
 
-The network fixes the range of a learned part, and the objective decides where in that range the part lands. Changing only the objective, with whole-state patching as the reference, shows the excess to be largely the objective's effect. A larger learned effect is therefore not, by itself, stronger evidence that the part carries the variable. Read this way, the lead of DAS in CausalGym is all, or nearly all, excess over whole-state patching at the regions it chose.
+The network fixes the range of a learned part, and the objective decides where in that range the part lands. Changing only the objective, with whole-state patching as the reference, shows the excess to be largely the objective's effect. A larger learned effect is therefore not, by itself, stronger evidence that the part carries the variable. Read this way, the lead of DAS in CausalGym, the only method there trained to move the answer, is all, or nearly all, excess over whole-state patching at the regions it chose.
 
 The theory holds for any linear, orthogonal part of the change, whatever method chose it. The experiments test DAS. The paper does not test, by a criterion independent of effect size, whether a direction at the ceiling localises the variable worse than one near *G*.
 
 ## The results, stated
 
-Numbered as in the second version of the paper. The first version on arXiv numbers them differently.
+Numbered as in the paper.
 
 **Proposition 1. The complete-cut identity.** (checked in Lean.) Where every path from the input to the answer passes through the copied states, whole-state patching moves the answer exactly as far as changing the input does.
 
@@ -158,6 +158,12 @@ $$-\log p_{y_s} = \log\big(1 + e^{-z}\big) - \log\nu .$$
 Near the base run, where the effects are small, the mean of the first term over the pairs is, up to terms of second order in the effect, a constant minus $\mathbb{E}[q\,e(d)]$, with $q_i := 1/(1 + e^{z_i})$, the base label's share of the two labels' probability in the base run.
 
 [Where the page shows it ↑](#objective)
+
+**Proposition 6. Bracketing the population's ceiling.** (checked in Lean for a finite draw with d fixed.) The maximum effect, measured on pairs that did not choose its direction, is a cautious estimate of how far one direction can climb in the population, and the ceiling on the test pairs a generous one.
+
+Let a direction $d$ be chosen without the test pairs, and let the test pairs be drawn independently of $d$, from a population whose mean matrix is $M_{\mathrm{pop}}$. To first order, the mean effect of $d$ on the test pairs estimates $d^\top M_{\mathrm{pop}}\,d$ without bias, and $d^\top M_{\mathrm{pop}}\,d \le \lambda_1(M_{\mathrm{pop}})$. The top eigenvalue of $M$ on the test pairs is, in expectation, at least $\lambda_1(M_{\mathrm{pop}})$.
+
+[Where the page shows it ↑](#question)
 
 **Definitions 5 and 6. The reference at a cell, and off-route cells.** G* is what a cell adds together with the region of its layer where it adds most, and a cell is off-route where G* shows no significant positive effect and a direction still moves the answer, further than G*.
 
@@ -226,7 +232,7 @@ Of the 28 cases with room where cross-entropy does not lie above *T*, 27 are neg
 
 In CausalGym's published tables DAS scores a median of 2.1–3.1 times vanilla, its whole-state patching, at each model size, and lies above vanilla in 251 of the 261 entries. In our rebuilt maps of the six smallest models, with *G**'s context picked on the test pairs as CausalGym picks each method's region, *G** gives about what vanilla's best region gives at the region that DAS prefers in each layer, and DAS about twice as much. Summed over layers and tasks, the excess of DAS over *G** is between 1.01 and 1.05 times its lead over vanilla in each model.
 
-The code released with CausalGym's scores passes the token positions of base and source to the interventions in swapped order. Where the two sentences of a pair have different numbers of tokens up to the end of a patched region, every interchange, of every method and in training as in evaluation, takes the source run's state where the base sentence ends the region, and there the source sentence holds another token. The base run's states, on which the methods that learn from states alone are fitted, are likewise collected where the source sentence ends it. This happens on 19 of the 29 tasks. On the ten tasks that the swap leaves untouched, DAS still lies above vanilla in all 90 entries. We have informed the authors. The two-line correction is [in our repository](https://github.com/tanyelai/whose-effect/blob/main/experiments/causalgym/rerun/position_fix.patch), and our rebuilt maps do not use the released code.
+The code released with CausalGym's scores passes the token positions of base and source to the interventions in swapped order. The swap does no harm when the two sentences of a pair line up token by token, so that a patched region ends at the same position in both. Often they do not. The changed word can be one token in one sentence and two in the other, or one sentence can hold a token that the other lacks, such as a comma. From there on a region ends at different positions in the two sentences, and every interchange, of every method and in training as in evaluation, reads the source run's state at the base sentence's position, where the source sentence holds another token. The base run's states, on which the methods that learn from states alone are fitted, are likewise collected at the source sentence's position. Positions differ in this way on 19 of the 29 tasks, for 12 to 100% of their training pairs. On the ten tasks that the swap leaves untouched, DAS still lies above vanilla in all 90 entries. We have informed the authors. The two-line correction is [in our repository](https://github.com/tanyelai/whose-effect/blob/main/experiments/causalgym/rerun/position_fix.patch), and our rebuilt maps do not use the released code.
 
 The code of Tigges et al. patches their sentiment direction at every position of one layer, a site where whole-state patching scores exactly 100%. A score above 100% there measures how the network responds to a state that neither input produces, so it cannot show that a direction holds sentiment more cleanly than the whole state.
 

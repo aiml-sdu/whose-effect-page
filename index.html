@@ -345,8 +345,10 @@ input.rd { font-weight: 600 !important; }
     </div>
     <figcaption>Means over the 100 test pairs. Effects on this page are in units of <i>T</i>, the total effect. Blue is what
       the network itself does, orange what a learned
-      direction does, and teal a direction that is not trained. The maximum effect is the largest effect a search over
-      directions finds, and the ceiling is the top eigenvalue on the test pairs. From the angle on the training pairs alone,
+      direction does, and teal a direction that is not trained. The maximum effect is the effect on the test pairs of the best
+      direction that a search on the training pairs finds, and the ceiling is the top eigenvalue on the test pairs. The first
+      is a cautious and the second a generous estimate of how far one direction can climb (<a href="#thm-bracket">Proposition
+      6</a>). From the angle on the training pairs alone,
       the toy above predicts a ceiling of 3.14&nbsp;<i>T</i> before any training, near the maximum effect.</figcaption>
   </figure>
   <p class="pull">The whole state holds everything the direction holds.<br><span>Whose effect, then, is the excess?</span></p>
@@ -387,7 +389,9 @@ input.rd { font-weight: 600 !important; }
   <h2>Fourteen models, only the objective changed</h2>
   <p>We trained DAS at the readout of fourteen models on 1168 cases, changing only the objective. Cross-entropy lies
     above <i>T</i> in 1096 of the 1124 cases with room, and the squared error aimed at <i>T</i> lands within a
-    median of 3.0% of <i>T</i>.</p>
+    median of 3.0% of <i>T</i>. Nor does the excess depend on rank one. In the two-label cases, from rank 2 to
+    64, cross-entropy DAS keeps 0.97–1.01 of its rank-one effect, since under one shared readout direction every rank
+    below the state's dimension has the same ceiling.</p>
   <figure class="widecol">
     <div class="panel">
       <div class="seg tabs" role="tablist"><button type="button" class="on" data-tab="readout">one model's cases</button><button
@@ -395,7 +399,8 @@ input.rd { font-weight: 600 !important; }
       <div id="readout"></div>
       <div id="sizechart" hidden></div>
     </div>
-    <figcaption>The maximum effect is the largest effect a search over directions finds.</figcaption>
+    <figcaption>The maximum effect is the effect on the test pairs of the best direction that a search on the training pairs
+      finds.</figcaption>
   </figure>
 </section>
 
@@ -417,8 +422,8 @@ input.rd { font-weight: 600 !important; }
     lands.</p>
   <figure class="widecol">
     <div class="panel" id="map"></div>
-    <figcaption>The running example's map. Hatched cells are off-route, where whole-state patching shows no significant positive
-      effect and DAS still moves the answer, further than <i>G</i>*. The mean-effect objective rewards the mean effect
+    <figcaption>The running example's map. Hatched cells are off-route, where <i>G</i>* shows no significant positive effect and
+      DAS still moves the answer, further than <i>G</i>*. The mean-effect objective rewards the mean effect
       itself.</figcaption>
   </figure>
 </section>
@@ -460,7 +465,8 @@ oe.report(layer=6, region=1, direction=d, context=ctx)
   <p>The network fixes the range of a learned part, and the objective decides where in that range the part lands. Changing only the objective, with whole-state patching as the reference, shows the excess to be largely the
     objective's effect. A
     larger learned effect is therefore not, by itself, stronger evidence that the part carries the variable. Read this way,
-    the lead of DAS in CausalGym is all, or nearly all, excess over whole-state patching at the regions it chose.</p>
+    the lead of DAS in CausalGym, the only method there trained to move the answer, is all, or nearly all, excess over
+    whole-state patching at the regions it chose.</p>
   <p>The theory holds for any linear, orthogonal part of the change, whatever method chose it. The experiments test DAS. The paper does not test,
     by a criterion independent of effect size, whether a direction at the ceiling localises the variable worse than one near
     <i>G</i>.</p>
@@ -468,7 +474,7 @@ oe.report(layer=6, region=1, direction=d, context=ctx)
 
 <section id="statements" class="col">
   <h2>The results, stated</h2>
-  <p class="small">Numbered as in the second version of the paper. The first version on arXiv numbers them differently.</p>
+  <p class="small">Numbered as in the paper.</p>
   <details class="thm" id="thm-cut">
     <summary><span class="thm-k">Proposition 1</span><span class="thm-t">The complete-cut identity</span><span class="lean">checked in Lean</span>
       <span class="thm-one">Where every path from the input to the answer passes through the copied states, whole-state patching moves the answer
@@ -547,6 +553,17 @@ oe.report(layer=6, region=1, direction=d, context=ctx)
       <p class="thm-see"><a href="#objective">Where the page shows it ↑</a></p>
     </div>
   </details>
+  <details class="thm" id="thm-bracket">
+    <summary><span class="thm-k">Proposition 6</span><span class="thm-t">Bracketing the population's ceiling</span><span class="lean">checked in Lean for a finite draw with d fixed</span>
+      <span class="thm-one">The maximum effect, measured on pairs that did not choose its direction, is a cautious estimate of how far one direction can climb in the population, and the ceiling on the test pairs a generous one.</span></summary>
+    <div class="thm-body">
+      <p>Let a direction <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math> be chosen without the test pairs, and let the test pairs be drawn independently of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math>, from
+        a population whose mean matrix is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>M</mi><mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></mrow></msub></mrow></math>. To first order, the mean effect of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math> on the test pairs
+        estimates <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>d</mi><mo>&#x022A4;</mo></msup><msub><mi>M</mi><mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></mrow></msub><mspace width="0.167em" /><mi>d</mi></mrow></math> without bias, and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>d</mi><mo>&#x022A4;</mo></msup><msub><mi>M</mi><mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></mrow></msub><mspace width="0.167em" /><mi>d</mi><mo>&#x02264;</mo><msub><mi>&#x003BB;</mi><mn>1</mn></msub><mo stretchy="false">&#x00028;</mo><msub><mi>M</mi><mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math>.
+        The top eigenvalue of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math> on the test pairs is, in expectation, at least <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>1</mn></msub><mo stretchy="false">&#x00028;</mo><msub><mi>M</mi><mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math>.</p>
+      <p class="thm-see"><a href="#question">Where the page shows it ↑</a></p>
+    </div>
+  </details>
   <details class="thm" id="thm-gstar">
     <summary><span class="thm-k">Definitions 5 and 6</span><span class="thm-t">The reference at a cell, and off-route cells</span>
       <span class="thm-one">G* is what a cell adds together with the region of its layer where it adds most, and a cell is off-route where G* shows no significant positive effect and a direction still moves the answer, further
@@ -619,11 +636,14 @@ oe.report(layer=6, region=1, direction=d, context=ctx)
         and DAS about twice as much. Summed over layers and tasks, the excess of DAS over <i>G</i>* is
         between 1.01 and 1.05 times its lead over vanilla in each model.</p>
       <p>The code released with CausalGym's scores passes the token positions of base and source to the interventions in
-        swapped order. Where the two sentences of a pair have different numbers of tokens up to the end of a patched region,
-        every interchange, of every method and in training as in evaluation, takes the source run's state where the base
-        sentence ends the region, and there the source sentence holds another token. The base run's states, on which the
-        methods that learn from states alone are fitted, are likewise collected where the source sentence ends it. This
-        happens on 19 of the 29 tasks. On the ten tasks that the swap leaves untouched, DAS still lies above vanilla in all
+        swapped order. The swap does no harm when the two sentences of a pair line up token by token, so that a patched region
+        ends at the same position in both. Often they do not. The changed word can be one token in one sentence and two in
+        the other, or one sentence can hold a token that the other lacks, such as a comma. From there on a region ends at
+        different positions in the two sentences, and every interchange, of every method and in training as in evaluation,
+        reads the source run's state at the base sentence's position, where the source sentence holds another token. The
+        base run's states, on which the methods that learn from states alone are fitted, are likewise collected at the
+        source sentence's position. Positions differ in this way on 19 of the 29 tasks, for 12 to 100% of their training
+        pairs. On the ten tasks that the swap leaves untouched, DAS still lies above vanilla in all
         90 entries. We have informed the authors. The two-line correction is
         <a href="https://github.com/tanyelai/whose-effect/blob/main/experiments/causalgym/rerun/position_fix.patch">in our
         repository</a>, and our rebuilt maps do not use the released code.</p>
