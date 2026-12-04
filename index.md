@@ -1,14 +1,8 @@
 > Markdown version of https://aiml-sdu.github.io/whose-effect-page/
 
-# Whose Effect Is It?
+# Whose Effect Is It? How Objectives Inflate Learned Subspace Interventions
 
-How Objectives Inflate Learned Subspace Interventions
-
-Toygar Tanyel · Serkan Ayvaz
-
-Centre for Industrial Software, University of Southern Denmark
-
-- 1 / 5 **Changing the input moves the answer by *T*.** The arrow is the mean change in the model's last state, from the base review to the source review. Height is how far a state moves the answer, to first order.
+- Toygar Tanyel, Serkan Ayvaz Centre for Industrial Software, University of Southern Denmark Paper arXiv Code 1 / 5 **Changing the input moves the answer by *T*.** The arrow is the mean change in the model's last state, from the base review to the source review. Height is how far a state moves the answer, to first order.
 
 - 2 / 5 **Copy only the part along one direction *d*.** This part moves the answer 2.00 *T*. The rest of the change, at a right angle to it, pulls the answer back by *T*.
 
@@ -18,13 +12,7 @@ Centre for Industrial Software, University of Southern Denmark
 
 - 5 / 5 **DAS climbs close to the top.** A direction learned by DAS with cross-entropy moves the answer 2.98 *T*, measured on the test pairs.
 
-*Our running example: Qwen2.5-0.5B reads a movie review (the base run) and one of the opposite sentiment (the source run). The picture is the readout, the model's last state before it answers, drawn to first order at the angle measured on the training pairs. The readout direction is the one direction the answer reads.*
-
-- A direction learned by distributed alignment search (DAS) can move a model's answer about three times as far as copying the whole state, which at the readout is exactly what changing the input does.
-
-- To first order, the network sets how far a part can climb. At the readout of two-label tasks in models whose logits are not capped, one angle, measured before any direction is trained, predicts the ceiling.
-
-- The objective decides how much of that room a learned direction takes. Aimed at what the network produces, most of the excess disappears.
+## A direction learned by DAS can move a model's answer about three times as far as the whole state. To first order, the network sets how far a part can climb, and the objective decides how much of that room it takes.
 
 ## Abstract
 
@@ -32,7 +20,7 @@ Interpretability often locates concepts by copying part of a language model's st
 
 ## A part that beats the whole
 
-The answer is the log odds of the source label over the base label. At the readout, copying the whole state from the source run into the base run (whole-state patching) moves the answer exactly as far as changing the review does. We call that distance *T*. One direction of that state, learned by DAS with cross-entropy, moves the answer 2.98 *T*.
+Our running example: Qwen2.5-0.5B reads a movie review (the base run) and one of the opposite sentiment (the source run). The answer is the log odds of the source label over the base label. At the readout, the model's last state before it answers, copying the whole state from the source run into the base run (whole-state patching) moves the answer exactly as far as changing the review does. We call that distance *T*. One direction of that state, learned by distributed alignment search (DAS) with cross-entropy, moves the answer 2.98 *T*.
 
 ![Bars: whole-state patching 1.00 T, readout direction 1.00 T, difference of means 1.04 T, DAS with squared error aimed at T 1.02 T, DAS with cross-entropy 2.98 T, under the ceiling on these pairs, 3.40 T.](media/puzzle.svg)
 
@@ -103,15 +91,15 @@ Over 18,221 cells of the six smallest models, cross-entropy DAS lies above *G* a
 
 CausalGym ranks methods by how far their patch moves the answer; RAVEL and MIB score most of their tasks by interchange intervention accuracy. Read against whole-state patching:
 
-![The paper's Figure 8: CausalGym scores over vanilla, the rebuilt maps, and a sentiment direction.](media/fig_benchmarks.svg)
-
-*Paper, Figure 8. (a) CausalGym's published scores over those of vanilla, its whole-state patching, every task at every size. (b) Our rebuilt maps in six models, with *G**, whole-state patching of each cell in its best context (defined below). (c) The sentiment direction re-implemented in seven models, with the published value.*
-
-- **CausalGym.** In its published tables, DAS scores a median 2.1–3.1 times vanilla at each model size. In our rebuilt maps of six models, the lead of DAS over vanilla is all, or nearly all, excess over what whole-state patching yields at the regions DAS chose.
+- **CausalGym.** In its published tables, DAS scores a median 2.1–3.1 times vanilla, its whole-state patching, at each model size. In our rebuilt maps of six models, the lead of DAS over vanilla is all, or nearly all, excess over what whole-state patching yields at the regions DAS chose.
 
 - **Accuracy** shows only part of it. At the readout, cross-entropy DAS lies above *T* in 1103 of 1168 cases, and two-label accuracy shows it significantly above whole-state patching in 555.
 
 - **A score above 100%** at a complete cut is more than the network does when the input changes. The published 109.8% of a sentiment direction is one such score, and our re-implementation cannot tell it from 100%.
+
+![The paper's Figure 8: CausalGym scores over vanilla, the rebuilt maps, and a sentiment direction.](media/fig_benchmarks.svg)
+
+*Paper, Figure 8. (a) CausalGym's published scores over those of vanilla, every task at every size. (b) Our rebuilt maps in six models, with *G**, whole-state patching of each cell in its best context (defined below). (c) The sentiment direction re-implemented in seven models, with the published value.*
 
 ## Report a learned effect beside the network's own
 
@@ -122,8 +110,8 @@ CausalGym ranks methods by how far their patch moves the answer; RAVEL and MIB s
 - Rerun the patch with attention frozen, to see whether the effect travels through attention.
 
 ```
-  
-  from owneffect import OwnEffect
+          
+          from owneffect import OwnEffect
 
 oe = OwnEffect(model, tokenizer)
 oe.prepare(train_pairs)
@@ -150,7 +138,7 @@ The paper settles how a learned part can exceed the whole and, to first order, w
 ## BibTeX
 
 ```
-  @article{tanyel2026whose,
+    @article{tanyel2026whose,
   title   = {Whose Effect Is It? How Objectives Inflate Learned Subspace Interventions},
   author  = {Tanyel, Toygar and Ayvaz, Serkan},
   journal = {arXiv preprint arXiv:2611.05033},
@@ -159,4 +147,6 @@ The paper settles how a learned part can exceed the whole and, to first order, w
 }
 ```
 
-*Every number and plot is read from the paper's results files or printed by the paper. The teaser and the objective video are drawn from the paper's first-order equations at the angle on the running example's training pairs, with measured values marked as measured; the attention video shows measured values. The outlook is the authors' view, not a result of the paper. Applied and Interpretable Machine Learning group, University of Southern Denmark.*
+Every number and plot is read from the paper's results files or printed by the paper. The teaser and the objective video are drawn from the paper's first-order equations at the angle on the running example's training pairs, with measured values marked as measured; the attention video shows measured values. The outlook is the authors' view, not a result of the paper.
+
+This website is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License. It is adapted from the source code of the Nerfies website.
