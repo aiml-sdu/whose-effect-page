@@ -161,14 +161,15 @@ pre { background: var(--soft); border-radius: 10px; padding: 16px 18px; overflow
 
 <figure class="teaser">
   <div class="vid">
-    <video autoplay muted loop playsinline preload="auto" poster="media/teaser.png" aria-label="A part of the change rises above the whole while the rest pulls the answer back; one angle sets the ceiling; DAS climbs toward it.">
+    <video autoplay muted loop playsinline preload="auto" poster="media/teaser.png" aria-label="Every part of the change ends on the circle whose diameter is the whole change; its top is the ceiling, set by one angle.">
       <source src="media/teaser.mp4" type="video/mp4">
     </video>
     <div class="ctl"><button type="button" class="pp" aria-label="Pause"><i class="fa-solid fa-pause"></i></button><button type="button" class="rs" aria-label="Restart"><i class="fa-solid fa-rotate-left"></i></button></div>
   </div>
-  <figcaption>The readout of our running example, Qwen2.5-0.5B on a movie review, drawn from the paper's first-order
-    equations at its measured angle. A part of the change moves the answer further than the whole, because the rest pulls it
-    back. The angle alone sets the ceiling before any training.</figcaption>
+  <figcaption>The readout of our running example, Qwen2.5-0.5B on a movie review, in the plane of the change and the
+    direction the answer reads, with height for how far a state moves the answer (first order, at the angle on the training
+    pairs). Copying the part of the change along a direction lands on a circle whose diameter is the whole change. Its top
+    is the ceiling, set by one angle before any training.</figcaption>
 </figure>
 
 <section class="tldr" aria-label="Summary">
@@ -227,6 +228,12 @@ pre { background: var(--soft); border-radius: 10px; padding: 16px 18px; overflow
   <p>In the two-label cases of the thirteen models with uncapped logits, the angle on the training pairs predicts the largest
     effect on the test pairs to within a median 2.0–5.3% per model, before any direction is trained.</p>
   <figure>
+    <img src="media/fig_guide_c.svg" alt="The paper's Figure 3: the running example's readout plane, every part ending on one circle, its top the ceiling predicted from the angle." loading="lazy">
+    <figcaption>Paper, Figure 3. The running example's readout. Every part ends on one circle (c–e), whose highest point is
+      the ceiling predicted from θ. Untrained directions land near <i>T</i> (f), the trained ones where (g) shows. (h) The
+      circles at the quartiles of the measured angles.</figcaption>
+  </figure>
+  <figure>
     <img src="media/fig_readout.png" alt="The paper's Figure 4: every readout case, the ceiling predicted from the angle, and per-model medians." loading="lazy">
     <figcaption>Paper, Figure 4. (a) Every case at the readout. (b) The ceiling predicted from the angle. (c) Per-model
       medians.</figcaption>
@@ -237,7 +244,7 @@ pre { background: var(--soft); border-radius: 10px; padding: 16px 18px; overflow
   <h2>The objective decides where it lands</h2>
   <figure>
     <div class="vid">
-      <video autoplay muted loop playsinline preload="metadata" poster="media/objective.png" aria-label="From the same start, an objective that rewards effect climbs to the ceiling and one aimed at T stops at T.">
+      <video autoplay muted loop playsinline preload="metadata" poster="media/objective.png" aria-label="On the same circle and from the same start, an objective that rewards effect climbs to the top and one aimed at T stops at T.">
         <source src="media/objective.mp4" type="video/mp4">
       </video>
       <div class="ctl"><button type="button" class="pp" aria-label="Pause"><i class="fa-solid fa-pause"></i></button><button type="button" class="rs" aria-label="Restart"><i class="fa-solid fa-rotate-left"></i></button></div>

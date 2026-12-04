@@ -8,7 +8,7 @@ Toygar Tanyel · Serkan Ayvaz
 
 Centre for Industrial Software, University of Southern Denmark
 
-*The readout of our running example, Qwen2.5-0.5B on a movie review, drawn from the paper's first-order equations at its measured angle. A part of the change moves the answer further than the whole, because the rest pulls it back. The angle alone sets the ceiling before any training.*
+*The readout of our running example, Qwen2.5-0.5B on a movie review, in the plane of the change and the direction the answer reads, with height for how far a state moves the answer (first order, at the angle on the training pairs). Copying the part of the change along a direction lands on a circle whose diameter is the whole change. Its top is the ceiling, set by one angle before any training.*
 
 - A direction learned by DAS can move a model's answer about three times as far as copying the whole state, which at the readout is exactly what changing the input does.
 
@@ -43,6 +43,10 @@ At a complete cut, the readout or a whole layer of aligned inputs, copying every
 ceiling / *T* = ½ (1 + 1 / cos θ)one shared readout direction; θ between the mean change and it
 
 In the two-label cases of the thirteen models with uncapped logits, the angle on the training pairs predicts the largest effect on the test pairs to within a median 2.0–5.3% per model, before any direction is trained.
+
+![The paper's Figure 3: the running example's readout plane, every part ending on one circle, its top the ceiling predicted from the angle.](media/fig_guide_c.svg)
+
+*Paper, Figure 3. The running example's readout. Every part ends on one circle (c–e), whose highest point is the ceiling predicted from θ. Untrained directions land near *T* (f), the trained ones where (g) shows. (h) The circles at the quartiles of the measured angles.*
 
 ![The paper's Figure 4: every readout case, the ceiling predicted from the angle, and per-model medians.](media/fig_readout.png)
 
