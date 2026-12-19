@@ -33,41 +33,41 @@ The answer moves only a little, 0.13 T: here, that is G.
 The head's attention stays where it was.
 
 9
-00:00:38.977 --> 00:00:43.261
-Now copy only one direction there, learned by DAS in its first run.
+00:00:38.977 --> 00:00:44.496
+Now copy only one direction there, learned by DAS with cross-entropy, in its first run.
 
 10
-00:00:43.661 --> 00:00:50.143
+00:00:44.896 --> 00:00:51.378
 The head turns to the verb, with 0.77 of its attention, and the answer moves 1.90 T.
 
 11
-00:00:51.997 --> 00:00:54.734
+00:00:53.232 --> 00:00:55.969
 Now hold every attention pattern at the base run's.
 
 12
-00:00:55.134 --> 00:01:04.071
+00:00:56.369 --> 00:01:05.306
 The direction moves the answer only 0.09 T, less than the 0.14 T that whole-state patching keeps under the same freeze.
 
 13
-00:01:06.524 --> 00:01:17.630
+00:01:07.759 --> 00:01:18.865
 Across all 18,221 cells of the six smallest models, DAS with cross-entropy lies above G at 16,489.
 
 14
-00:01:18.030 --> 00:01:22.107
+00:01:19.265 --> 00:01:23.342
 Aimed at G, the same method does so at only 487.
 
 15
-00:01:22.507 --> 00:01:28.245
+00:01:23.742 --> 00:01:29.481
 And freezing every attention pattern removes 0.58 of the excess, summed over the cells.
 
 16
-00:01:30.399 --> 00:01:39.785
+00:01:31.634 --> 00:01:41.020
 Inside the network too, the objective decides how far a learned direction goes beyond the network's own effect, and much of that excess runs through attention.
 
 17
-00:01:41.739 --> 00:01:46.397
+00:01:42.974 --> 00:01:47.632
 So report a learned effect beside what whole-state patching gives at the same site.
 
 18
-00:01:46.797 --> 00:01:49.723
+00:01:48.032 --> 00:01:50.958
 Before reading it as evidence, ask whose effect it is.

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Whose Effect Is It? How Objectives Inflate Learned Subspace Interventions</title>
-<meta name="description" content="A direction learned at a language model's last state can move its answer about three times as far as changing the input does. To first order the network sets how far it can go; the objective decides how much of that room it takes.">
+<meta name="description" content="Trained with cross-entropy, a direction learned by DAS moves a language model's answer about three times as far as the whole state; trained to match the whole state, it stays near it. The network sets the range, the objective the point.">
 <meta property="og:title" content="Whose Effect Is It? How Objectives Inflate Learned Subspace Interventions">
-<meta property="og:description" content="A direction learned at a language model's last state can move its answer about three times as far as changing the input does. To first order the network sets how far it can go; the objective decides how much of that room it takes.">
+<meta property="og:description" content="Trained with cross-entropy, a direction learned by DAS moves a language model's answer about three times as far as the whole state; trained to match the whole state, it stays near it. The network sets the range, the objective the point.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aiml-sdu.github.io/whose-effect-page/">
 <meta property="og:image" content="https://aiml-sdu.github.io/whose-effect-page/media/teaser.jpg">
@@ -137,14 +137,14 @@ pre { background: #fff; border: 1px solid var(--line); border-radius: 10px; font
 
 <section class="hero teaser">
   <div class="container is-max-desktop">
-    <video class="clip" playsinline controls preload="auto" poster="media/teaser.jpg?v=1f58c74f"
-      data-voice="media/teaser_voice.mp4?v=778d9a03" data-captions="media/teaser_voice.vtt?v=5a99cb9b" aria-label="One test pair of the running example: change the review, copy the whole last state, copy one direction of it learned by DAS, and how far the answer moves each time; then what the paper finds.">
-      <source src="media/teaser.mp4?v=4f20cf8f" type="video/mp4"></video>
+    <video class="clip" playsinline controls preload="auto" poster="media/teaser.jpg?v=56a8020e"
+      data-voice="media/teaser_voice.mp4?v=3c7705bc" data-captions="media/teaser_voice.vtt?v=7bfd4a3a" aria-label="One test pair of the running example: change the review, copy the whole last state, then copy one direction of it chosen under different objectives; then the geometry that explains the difference, and what follows.">
+      <source src="media/teaser.mp4?v=66c6f7dd" type="video/mp4"></video>
     <div class="content has-text-centered">
-      <p class="lead">A direction learned by DAS can move a language model's answer about three times as far as the whole
-        state it lies in. To first order, the network sets how far such a part can go, and the objective that trains it
-        decides how much of that room it takes. A larger learned effect is therefore not, by itself, stronger
-        evidence.</p>
+      <p class="lead">Trained with cross-entropy, a direction learned by DAS moves a language model's answer about three
+        times as far as the whole state it lies in. Trained to match the whole state, the same method stays near it. To
+        first order, the network sets how far a part can go and the objective decides how far it goes, so a larger
+        learned effect is not, by itself, stronger evidence.</p>
     </div>
   </div>
 </section>
@@ -262,9 +262,9 @@ pre { background: #fff; border: 1px solid var(--line); border-radius: 10px; font
     <p>Inside the network, a single cell is only part of what the answer depends on, so whole-state patching of the cell,
       <i>G</i>, takes the place of <i>T</i>. At the verb of the running example, one learned direction moves the answer
       nearly ten times as far as <i>G</i>, and the video follows how.</p>
-    <video class="clip" playsinline controls preload="auto" poster="media/attention.jpg?v=c55d42ac"
-      data-voice="media/attention_voice.mp4?v=ac8c93b7" data-captions="media/attention_voice.vtt?v=c70646f9" aria-label="One head's attention on the verb and how far the answer moves, under the base run, whole-state patching, DAS, and DAS with attention frozen; then every cell of six models.">
-      <source src="media/attention.mp4?v=c32fd5d2" type="video/mp4"></video>
+    <video class="clip" playsinline controls preload="auto" poster="media/attention.jpg?v=04af479b"
+      data-voice="media/attention_voice.mp4?v=9a8c8372" data-captions="media/attention_voice.vtt?v=b4591355" aria-label="One head's attention on the verb and how far the answer moves, under the base run, whole-state patching, DAS, and DAS with attention frozen; then every cell of six models.">
+      <source src="media/attention.mp4?v=87532c81" type="video/mp4"></video>
     <p>Freezing every attention pattern removes 0.58 of the excess of DAS over <i>G</i>, summed over the
       18,221 cells, while whole-state patching keeps 0.90 of its own effect.</p>
   </div>

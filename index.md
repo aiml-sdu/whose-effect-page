@@ -6,7 +6,7 @@ Toygar Tanyel, Serkan Ayvaz
 
 Centre for Industrial Software, University of Southern Denmark
 
-A direction learned by DAS can move a language model's answer about three times as far as the whole state it lies in. To first order, the network sets how far such a part can go, and the objective that trains it decides how much of that room it takes. A larger learned effect is therefore not, by itself, stronger evidence.
+Trained with cross-entropy, a direction learned by DAS moves a language model's answer about three times as far as the whole state it lies in. Trained to match the whole state, the same method stays near it. To first order, the network sets how far a part can go and the objective decides how far it goes, so a larger learned effect is not, by itself, stronger evidence.
 
 ## Abstract
 

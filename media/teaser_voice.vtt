@@ -1,97 +1,169 @@
 WEBVTT
 
 1
-00:00:00.750 --> 00:00:02.868
-Where does a language model keep a concept?
+00:00:00.750 --> 00:00:03.899
+Here's a small language model, reading a short movie review.
 
 2
-00:00:03.268 --> 00:00:09.399
-One way to ask: copy part of its state from one input into another, and watch how far its answer moves.
+00:00:04.299 --> 00:00:07.749
+As it reads, it builds up an internal state, word by word.
 
 3
-00:00:11.952 --> 00:00:13.891
-Here is the paper's running example.
+00:00:08.149 --> 00:00:13.501
+We'll watch one number: how strongly it expects the next word to be terrible, rather than great.
 
 4
-00:00:14.291 --> 00:00:17.379
-A small language model reads a positive movie review.
+00:00:13.901 --> 00:00:15.146
+Now swap two words.
 
 5
-00:00:17.779 --> 00:00:22.064
-We read its answer as the log odds of terrible over great, as the next word.
+00:00:17.101 --> 00:00:19.699
+Sweet becomes vile, and cherished becomes hated.
 
 6
-00:00:23.919 --> 00:00:27.932
-Now change two words: sweet becomes vile, and cherished becomes hated.
+00:00:20.099 --> 00:00:21.710
+The number jumps toward terrible.
 
 7
-00:00:28.332 --> 00:00:31.768
-The answer moves toward terrible, here by 6.78.
+00:00:22.110 --> 00:00:23.919
+Let's call the size of that jump T.
 
 8
-00:00:32.168 --> 00:00:33.526
-We call this distance T.
+00:00:25.372 --> 00:00:26.826
+Now a classic experiment.
 
 9
-00:00:35.577 --> 00:00:40.483
-Go back to the positive review, but copy in the model's whole last state from the changed run.
+00:00:27.226 --> 00:00:33.013
+Keep the positive review, but reach inside the model and copy in its last state from the negative run.
 
 10
-00:00:40.883 --> 00:00:42.766
-The answer moves by exactly T.
+00:00:33.413 --> 00:00:35.254
+The number jumps by exactly T.
 
 11
-00:00:43.283 --> 00:00:48.692
-The copy learns nothing, so this is the network's own effect: what it does when the input changes.
+00:00:35.654 --> 00:00:39.580
+It has to, because the answer is computed from that last state alone.
 
 12
-00:00:50.744 --> 00:00:55.219
-Now copy only one direction of that state, a direction learned by DAS.
+00:00:39.980 --> 00:00:42.551
+So this is the network's own effect, our yardstick.
 
 13
-00:00:55.619 --> 00:00:57.731
-The answer moves 2.66 T.
+00:00:44.404 --> 00:00:46.681
+Now copy just one direction of that state.
 
 14
-00:00:58.619 --> 00:01:03.566
-The model is now more sure the movie is terrible than when it read the negative review itself.
+00:00:47.081 --> 00:00:51.457
+It's only a part of the whole, so you might expect it to move the number by T at most.
 
 15
-00:01:03.966 --> 00:01:12.715
-Over all 100 test pairs, DAS moves the answer 2.98 times as far as changing the review does, averaged over three runs.
+00:00:51.857 --> 00:01:01.128
+Learn that direction with DAS, trained with cross-entropy, and the number jumps 2.66 T, far past where the negative review itself put it.
 
 16
-00:01:15.566 --> 00:01:18.246
-The whole state holds everything the direction holds.
+00:01:01.528 --> 00:01:05.858
+Train the very same method to match what the whole state does, and it lands near T.
 
 17
-00:01:18.646 --> 00:01:23.513
-Whose effect is the excess, the network's or that of the objective that trained the direction?
+00:01:06.258 --> 00:01:08.365
+Same model, same state, same method.
 
 18
-00:01:25.667 --> 00:01:31.017
-To first order, the effects of a part and of the rest of the change add up to the effect of the whole.
+00:01:08.765 --> 00:01:10.349
+Only the objective changed.
 
 19
-00:01:31.417 --> 00:01:34.593
-A part goes further only while the rest pulls the answer back.
+00:01:10.749 --> 00:01:13.777
+And a direction that nobody trains lands near T as well.
 
 20
-00:01:36.547 --> 00:01:38.924
-How far a part can go is fixed by the network.
+00:01:14.177 --> 00:01:16.098
+So whose effect is that extra jump?
 
 21
-00:01:39.324 --> 00:01:42.102
-Where a learned part lands is chosen by its objective.
+00:01:16.498 --> 00:01:18.114
+The network's, or the objective's?
 
 22
-00:01:42.502 --> 00:01:46.474
-Aimed at what the whole state does, DAS loses most of its excess.
+00:01:19.568 --> 00:01:24.507
+To see why, turn the number line on its side, and picture the model's last state as a point.
 
 23
-00:01:48.429 --> 00:01:52.050
-A larger learned effect is not, by itself, stronger evidence.
+00:01:24.907 --> 00:01:28.520
+To a first approximation, the answer just reads off its height.
 
 24
-00:01:52.450 --> 00:01:55.376
+00:01:28.920 --> 00:01:33.154
+Changing the review moves the point along this arrow, and its height goes up by T.
+
+25
+00:01:33.554 --> 00:01:39.594
+But notice that the arrow runs almost sideways, at seventy-nine degrees to the direction the answer reads.
+
+26
+00:01:41.048 --> 00:01:44.508
+Copying one direction, d, moves the point only along d.
+
+27
+00:01:44.908 --> 00:01:46.216
+That piece is the part.
+
+28
+00:01:46.616 --> 00:01:50.716
+Tilt d toward the direction the answer reads, and the part climbs above T.
+
+29
+00:01:51.116 --> 00:01:55.567
+What's left over, the rest, sits at a right angle, and pulls the answer back down.
+
+30
+00:01:55.967 --> 00:01:58.769
+To first order, their heights always add up to T.
+
+31
+00:02:00.323 --> 00:02:08.076
+Because the part and the rest always meet at a right angle, the tip of the part runs around a circle, with the whole change as its diameter.
+
+32
+00:02:08.476 --> 00:02:11.235
+Its top is as high as any one direction can go.
+
+33
+00:02:11.635 --> 00:02:16.267
+Here that's 3.14 T, fixed by the network before anything is trained.
+
+34
+00:02:17.720 --> 00:02:21.839
+Where a learned direction ends up on this circle depends on what it was trained for.
+
+35
+00:02:22.239 --> 00:02:25.939
+An objective that keeps rewarding a bigger jump climbs toward the top.
+
+36
+00:02:27.439 --> 00:02:29.100
+One aimed at T stops at T.
+
+37
+00:02:29.500 --> 00:02:37.029
+On the test pairs, DAS with cross-entropy reaches 2.98 T, and DAS aimed at T, 1.02.
+
+38
+00:02:38.383 --> 00:02:40.395
+The network sets how far a part can go.
+
+39
+00:02:40.795 --> 00:02:42.937
+The objective decides how far it goes.
+
+40
+00:02:44.891 --> 00:02:54.010
+Across fourteen models, and inside the network at most sites, changing only the objective to aim at the network's own effect removes most of the excess.
+
+41
+00:02:55.964 --> 00:03:00.135
+A bigger effect from a learned part is not, by itself, stronger evidence.
+
+42
+00:03:00.535 --> 00:03:03.461
 Before reading it as evidence, ask whose effect it is.
