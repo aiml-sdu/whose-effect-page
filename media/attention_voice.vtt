@@ -9,65 +9,81 @@ Inside the network, the whole state of one cell no longer moves the answer by T.
 What does a learned direction add there?
 
 3
-00:00:08.991 --> 00:00:13.386
-Inside the network, the reference is G: whole-state patching of the same cell.
+00:00:08.991 --> 00:00:10.713
+Now let's go inside the network.
 
 4
-00:00:13.786 --> 00:00:16.510
-Here the cell is the verb, cherished, at layer ten.
+00:00:11.113 --> 00:00:17.956
+Here, copying one cell's whole state doesn't give T, so our yardstick is G: what copying that cell's whole state does.
 
 5
-00:00:16.910 --> 00:00:25.868
-In the base run, one attention head in block twelve barely looks from the last position back to the verb, with 0.035 of its attention.
+00:00:18.356 --> 00:00:20.814
+Our cell is the verb, cherished, at layer ten.
 
 6
-00:00:27.721 --> 00:00:30.058
-Copy the verb's whole state from the source run.
+00:00:21.214 --> 00:00:31.124
+In the original run, one attention head in block twelve, looking back from the last position, barely notices the verb: 0.035 of its attention.
 
 7
-00:00:30.458 --> 00:00:34.741
-The answer moves only a little, 0.13 T: here, that is G.
+00:00:32.977 --> 00:00:35.620
+Copy the verb's whole state from the negative run.
 
 8
-00:00:35.141 --> 00:00:37.125
-The head's attention stays where it was.
+00:00:36.020 --> 00:00:39.194
+The answer moves only a little, 0.13 T.
 
 9
-00:00:38.977 --> 00:00:44.496
-Now copy only one direction there, learned by DAS with cross-entropy, in its first run.
+00:00:39.594 --> 00:00:40.474
+That's G here.
 
 10
-00:00:44.896 --> 00:00:51.378
-The head turns to the verb, with 0.77 of its attention, and the answer moves 1.90 T.
+00:00:40.874 --> 00:00:42.518
+And the head still ignores the verb.
 
 11
-00:00:53.232 --> 00:00:55.969
-Now hold every attention pattern at the base run's.
+00:00:44.371 --> 00:00:50.484
+Now copy just one direction there instead, learned by DAS with cross-entropy, in its first run.
 
 12
-00:00:56.369 --> 00:01:05.306
-The direction moves the answer only 0.09 T, less than the 0.14 T that whole-state patching keeps under the same freeze.
+00:00:50.884 --> 00:00:58.169
+This time the head swings toward the verb, with 0.77 of its attention, and the answer moves 1.90 T.
 
 13
-00:01:07.759 --> 00:01:18.865
-Across all 18,221 cells of the six smallest models, DAS with cross-entropy lies above G at 16,489.
+00:00:58.569 --> 00:01:03.321
+So the learned direction raises an attention that copying the whole state leaves low.
 
 14
-00:01:19.265 --> 00:01:23.342
-Aimed at G, the same method does so at only 487.
+00:01:05.174 --> 00:01:10.942
+To test it, freeze every attention pattern where it was in the original run, and copy the direction again.
 
 15
-00:01:23.742 --> 00:01:29.481
-And freezing every attention pattern removes 0.58 of the excess, summed over the cells.
+00:01:11.342 --> 00:01:20.026
+Now it moves the answer only 0.09 T, less than the 0.14 T that whole-state patching keeps under the same freeze.
 
 16
-00:01:31.634 --> 00:01:41.020
-Inside the network too, the objective decides how far a learned direction goes beyond the network's own effect, and much of that excess runs through attention.
+00:01:22.479 --> 00:01:24.103
+And this isn't one lucky cell.
 
 17
-00:01:42.974 --> 00:01:47.632
-So report a learned effect beside what whole-state patching gives at the same site.
+00:01:24.503 --> 00:01:35.584
+Across all 18,221 cells of the six smallest models, DAS with cross-entropy lands above G at 16,489.
 
 18
-00:01:48.032 --> 00:01:50.958
+00:01:35.984 --> 00:01:40.061
+Aimed at G, the same method does so at only 487.
+
+19
+00:01:40.461 --> 00:01:45.459
+And freezing attention removes 0.58 of the excess, summed over the cells.
+
+20
+00:01:47.612 --> 00:01:56.998
+Inside the network too, the objective decides how far a learned direction goes beyond the network's own effect, and much of that excess runs through attention.
+
+21
+00:01:58.952 --> 00:02:03.610
+So report a learned effect beside what whole-state patching gives at the same site.
+
+22
+00:02:04.010 --> 00:02:06.936
 Before reading it as evidence, ask whose effect it is.

@@ -1,65 +1,101 @@
 WEBVTT
 
 1
-00:00:00.750 --> 00:00:02.343
-The network fixes the circle.
+00:00:00.750 --> 00:00:02.144
+The network sets the range.
 
 2
-00:00:02.743 --> 00:00:05.009
-Which point of it does a learned direction reach?
+00:00:02.544 --> 00:00:04.652
+What decides where a learned direction lands?
 
 3
-00:00:06.562 --> 00:00:11.215
-Every part ends on this circle, so the network fixes where a learned direction can go.
+00:00:06.605 --> 00:00:07.965
+Let's unroll the circle.
 
 4
-00:00:11.615 --> 00:00:14.690
-Which point it reaches is up to the objective that trains it.
+00:00:08.365 --> 00:00:13.572
+Along the bottom is every direction d, from along the change to along the reading direction.
 
 5
-00:00:15.090 --> 00:00:19.784
-Two kinds of objective start here from the same direction, whose effect is near zero.
+00:00:13.972 --> 00:00:16.503
+Up the side is how far its part moves the answer.
 
 6
-00:00:21.136 --> 00:00:25.260
-One objective keeps rewarding a larger mean effect, and climbs to the top.
+00:00:16.903 --> 00:00:21.486
+The curve starts at T, rises to the ceiling half-way, and comes back down to T.
 
 7
-00:00:25.660 --> 00:00:28.490
-The other aims the mean effect at T, and stops there.
+00:00:22.939 --> 00:00:26.192
+A learned direction is whatever minimizes its objective.
 
 8
-00:00:29.743 --> 00:00:36.257
-Measured on the test pairs, the mean-effect objective reaches 3.22 T in one run, near the ceiling.
+00:00:26.592 --> 00:00:27.407
+Here are two.
 
 9
-00:00:36.657 --> 00:00:40.701
-Cross-entropy, which DAS uses, reaches 2.98 T.
+00:00:27.807 --> 00:00:32.219
+One rewards a bigger effect, so its loss is lowest where the effect is highest.
 
 10
-00:00:41.101 --> 00:00:49.235
-A direction that no objective trains, the difference of means, moves the answer 1.04 T, about as far as the whole state.
+00:00:32.619 --> 00:00:36.946
+The other is aimed at T, so its loss is lowest where the effect equals T.
 
 11
-00:00:49.635 --> 00:00:54.190
-DAS with a squared error aimed at T lands there too, at 1.02 T.
+00:00:37.346 --> 00:00:40.488
+Start both from the same direction, and let them roll downhill.
 
 12
-00:00:55.446 --> 00:01:05.693
-Across the readout cases of fourteen models with room above T, cross-entropy lies above T in 1,096 of 1,124.
+00:00:40.888 --> 00:00:42.302
+One climbs to the ceiling.
 
 13
-00:01:06.093 --> 00:01:10.538
-With a squared error aimed at T, the same method does so in only 78.
+00:00:45.788 --> 00:00:47.092
+The other stops at T.
 
 14
-00:01:12.490 --> 00:01:16.305
-So the excess is largely the objective's effect, not the network's.
+00:00:48.545 --> 00:00:51.039
+A third kind never looks at the effect at all.
 
 15
-00:01:18.258 --> 00:01:21.364
-Benchmarks rank methods by how far they move the answer.
+00:00:51.439 --> 00:00:57.353
+The difference of means, or a probe, is computed from the data without ever patching, and here it lands at T.
 
 16
-00:01:21.764 --> 00:01:26.011
+00:00:57.753 --> 00:01:02.602
+That's why a probe and DAS, which both learn from labels, behave so differently.
+
+17
+00:01:03.002 --> 00:01:05.388
+Only DAS is trained on what its patch does.
+
+18
+00:01:06.742 --> 00:01:16.966
+Across fourteen models, here's how often DAS lands above T, out of 1,124 cases with room to, when only the objective changes.
+
+19
+00:01:17.366 --> 00:01:19.354
+Rewarding the effect: every time.
+
+20
+00:01:19.754 --> 00:01:22.540
+Cross-entropy: 1,096.
+
+21
+00:01:22.940 --> 00:01:26.555
+The divergence of Concept DAS: 262.
+
+22
+00:01:26.955 --> 00:01:29.695
+A squared error aimed at T: just 78.
+
+23
+00:01:31.148 --> 00:01:34.964
+So the excess is largely the objective's effect, not the network's.
+
+24
+00:01:36.917 --> 00:01:40.023
+Benchmarks rank methods by how far they move the answer.
+
+25
+00:01:40.423 --> 00:01:44.670
 For a method trained to move it, part of what the ranking measures is the objective.

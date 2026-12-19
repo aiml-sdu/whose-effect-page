@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Whose Effect Is It? How Objectives Inflate Learned Subspace Interventions</title>
-<meta name="description" content="Trained with cross-entropy, a direction learned by DAS moves a language model's answer about three times as far as the whole state; trained to match the whole state, it stays near it. The network sets the range, the objective the point.">
+<meta name="description" content="A direction learned in a language model's state can move its answer further than the whole state does. The excess is largely the objective's effect, not the network's.">
 <meta property="og:title" content="Whose Effect Is It? How Objectives Inflate Learned Subspace Interventions">
-<meta property="og:description" content="Trained with cross-entropy, a direction learned by DAS moves a language model's answer about three times as far as the whole state; trained to match the whole state, it stays near it. The network sets the range, the objective the point.">
+<meta property="og:description" content="A direction learned in a language model's state can move its answer further than the whole state does. The excess is largely the objective's effect, not the network's.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aiml-sdu.github.io/whose-effect-page/">
 <meta property="og:image" content="https://aiml-sdu.github.io/whose-effect-page/media/teaser.jpg">
@@ -137,14 +137,12 @@ pre { background: #fff; border: 1px solid var(--line); border-radius: 10px; font
 
 <section class="hero teaser">
   <div class="container is-max-desktop">
-    <video class="clip" playsinline controls preload="auto" poster="media/teaser.jpg?v=56a8020e"
-      data-voice="media/teaser_voice.mp4?v=3c7705bc" data-captions="media/teaser_voice.vtt?v=7bfd4a3a" aria-label="One test pair of the running example: change the review, copy the whole last state, then copy one direction of it chosen under different objectives; then the geometry that explains the difference, and what follows.">
-      <source src="media/teaser.mp4?v=66c6f7dd" type="video/mp4"></video>
+    <video class="clip" playsinline controls preload="auto" poster="media/teaser.jpg?v=22d985f1"
+      data-voice="media/teaser_voice.mp4?v=76f63afb" data-captions="media/teaser_voice.vtt?v=1c8c7986" aria-label="One test pair of the running example: change the review, copy the whole last state, then copy one direction of it chosen under different objectives; then the geometry that explains the difference, and what follows.">
+      <source src="media/teaser.mp4?v=e2ceae7f" type="video/mp4"></video>
     <div class="content has-text-centered">
-      <p class="lead">Trained with cross-entropy, a direction learned by DAS moves a language model's answer about three
-        times as far as the whole state it lies in. Trained to match the whole state, the same method stays near it. To
-        first order, the network sets how far a part can go and the objective decides how far it goes, so a larger
-        learned effect is not, by itself, stronger evidence.</p>
+      <p class="lead">A direction learned in a language model's state can move its answer further than the whole state does.
+        The excess is largely the objective's effect, not the network's.</p>
     </div>
   </div>
 </section>
@@ -221,9 +219,9 @@ pre { background: #fff; border: 1px solid var(--line); border-radius: 10px; font
         <span>To first order, when the pairs share one readout direction, with θ the angle between it and the mean
           change. The closer θ comes to a right angle, the higher the ceiling.</span></div>
     </div>
-    <video class="clip" playsinline controls preload="auto" poster="media/circle.jpg?v=d2dabe68"
-      data-voice="media/circle_voice.mp4?v=dd91d995" data-captions="media/circle_voice.vtt?v=ed563388" aria-label="The readout plane of the running example: the part along one direction and the rest add up to the whole change; every part ends on the circle whose diameter is the change; its top is the ceiling, set by one angle; DAS lands near it.">
-      <source src="media/circle.mp4?v=7b797757" type="video/mp4"></video>
+    <video class="clip" playsinline controls preload="auto" poster="media/circle.jpg?v=5979bd74"
+      data-voice="media/circle_voice.mp4?v=4bb50601" data-captions="media/circle_voice.vtt?v=f4e69107" aria-label="The readout plane of the running example: a part's height as the product of how much of the change it carries and how much the answer reads along it; the change tilted at a fixed length, the ceiling growing with the angle; the angle predicting trained directions in real models.">
+      <source src="media/circle.mp4?v=b68ab7b6" type="video/mp4"></video>
     <p>The ceiling is known before anything is trained. In the two-label cases of the thirteen models whose logits are
       not capped, the angle measured on the training pairs predicts the largest effect on the test pairs to within a
       median 2.0–5.3% per model.</p>
@@ -240,9 +238,9 @@ pre { background: #fff; border: 1px solid var(--line); border-radius: 10px; font
     <h2 class="title is-3">The objective decides where it lands</h2>
     <p>Which point of that range a method reports is up to its objective. To see how much, we retrain DAS at the last
       state of fourteen models, from the same starts, and change nothing but the objective.</p>
-    <video class="clip" playsinline controls preload="auto" poster="media/objective.jpg?v=1e55dfa2"
-      data-voice="media/objective_voice.mp4?v=55a0229f" data-captions="media/objective_voice.vtt?v=1ec59d9b" aria-label="On the same circle and from the same start, an objective that rewards effect climbs to the top and one aimed at T stops at T; then the measured values, the untrained difference of means, and how often each objective lies above T across the readout cases.">
-      <source src="media/objective.mp4?v=81817dcb" type="video/mp4"></video>
+    <video class="clip" playsinline controls preload="auto" poster="media/objective.jpg?v=917a4cf1"
+      data-voice="media/objective_voice.mp4?v=d7903901" data-captions="media/objective_voice.vtt?v=dd5aaca2" aria-label="The circle unrolled into a curve of effect over directions, with each objective's loss beneath it and a ball rolling down each from the same start; the kind of method that never looks at the effect; and how often each objective lands above T across fourteen models.">
+      <source src="media/objective.mp4?v=2c4ae564" type="video/mp4"></video>
     <div class="stats">
       <div><b>1103 <i>of</i> 1168</b><span>readout cases in which DAS with cross-entropy lies above
         <i>T</i></span></div>
@@ -262,9 +260,9 @@ pre { background: #fff; border: 1px solid var(--line); border-radius: 10px; font
     <p>Inside the network, a single cell is only part of what the answer depends on, so whole-state patching of the cell,
       <i>G</i>, takes the place of <i>T</i>. At the verb of the running example, one learned direction moves the answer
       nearly ten times as far as <i>G</i>, and the video follows how.</p>
-    <video class="clip" playsinline controls preload="auto" poster="media/attention.jpg?v=04af479b"
-      data-voice="media/attention_voice.mp4?v=9a8c8372" data-captions="media/attention_voice.vtt?v=b4591355" aria-label="One head's attention on the verb and how far the answer moves, under the base run, whole-state patching, DAS, and DAS with attention frozen; then every cell of six models.">
-      <source src="media/attention.mp4?v=87532c81" type="video/mp4"></video>
+    <video class="clip" playsinline controls preload="auto" poster="media/attention.jpg?v=2b625e45"
+      data-voice="media/attention_voice.mp4?v=24087699" data-captions="media/attention_voice.vtt?v=590639e0" aria-label="One head's attention on the verb and how far the answer moves, under the base run, whole-state patching, DAS, and DAS with attention frozen; then every cell of six models.">
+      <source src="media/attention.mp4?v=a61fb9d0" type="video/mp4"></video>
     <p>Freezing every attention pattern removes 0.58 of the excess of DAS over <i>G</i>, summed over the
       18,221 cells, while whole-state patching keeps 0.90 of its own effect.</p>
   </div>

@@ -1,85 +1,97 @@
 WEBVTT
 
 1
-00:00:00.750 --> 00:00:04.036
-How can a part of a state move the answer further than the whole state?
+00:00:00.750 --> 00:00:03.781
+Why can a part of the state move the answer further than the whole?
 
 2
-00:00:05.589 --> 00:00:08.339
-Each point here is a possible last state of the model.
+00:00:05.733 --> 00:00:07.336
+Here's the picture from the start.
 
 3
-00:00:08.739 --> 00:00:13.680
-The arrow is the change in the model's last state, from the base review to the source review.
+00:00:07.736 --> 00:00:13.618
+The change in the model's last state, from the positive review to the negative one, lifts the answer by T.
 
 4
-00:00:14.080 --> 00:00:16.598
-Its height is how far it moves the answer: T.
+00:00:14.018 --> 00:00:19.582
+Copy only the part along some direction d, and the rest of the change sits at a right angle to it.
 
 5
-00:00:17.300 --> 00:00:20.086
-Moving sideways changes nothing, to first order.
+00:00:19.982 --> 00:00:22.534
+To first order, their two heights add up to T.
 
 6
-00:00:20.786 --> 00:00:29.464
-And this change runs almost sideways, at 79.1 degrees to the direction the answer reads, so little of its length lifts the answer.
+00:00:24.087 --> 00:00:25.682
+So how high can a part get?
 
 7
-00:00:30.915 --> 00:00:34.153
-Now copy only the part of the change along one direction, d.
+00:00:26.082 --> 00:00:32.454
+Its height is the product of two things: how much of the change d carries, and how much the answer reads along d.
 
 8
-00:00:34.553 --> 00:00:36.764
-Here that part moves the answer by two T.
+00:00:32.854 --> 00:00:37.540
+Point d along the change, and it carries all of it, but the answer reads very little.
 
 9
-00:00:37.164 --> 00:00:41.320
-The rest of the change, at a right angle to it, pulls the answer back by T.
+00:00:37.940 --> 00:00:38.759
+You get T.
 
 10
-00:00:41.720 --> 00:00:43.425
-Part and rest add up to the whole.
+00:00:39.159 --> 00:00:41.871
+Now turn d toward the direction the answer reads.
 
 11
-00:00:44.430 --> 00:00:51.006
-A part's effect is the product of two amounts: how much of the change it carries, and how much the answer reads along it.
+00:00:42.271 --> 00:00:47.561
+It carries a little less of the change, but the answer reads much more of it, so the product grows.
 
 12
-00:00:51.406 --> 00:00:54.941
-Turn the direction, and the tip of the part runs around a circle.
+00:00:47.961 --> 00:00:51.252
+Keep turning until d points straight along the reading direction.
 
 13
-00:00:57.606 --> 00:01:02.947
-Its diameter is the change itself, because the part and the rest always meet at a right angle.
+00:00:51.652 --> 00:00:56.674
+Now the answer reads all of it, but d carries very little of the change, and you're back to T.
 
 14
-00:01:04.198 --> 00:01:06.305
-The highest point of the circle is the ceiling.
+00:00:57.074 --> 00:01:01.813
+The best balance is half-way between the two, and that's the top of the circle: the ceiling.
 
 15
-00:01:06.705 --> 00:01:12.301
-How high it lies depends on that angle, theta, between the change and the direction the answer reads.
+00:01:03.366 --> 00:01:05.871
+And here's why the ceiling sits so high in this model.
 
 16
-00:01:12.701 --> 00:01:20.894
-On the training pairs theta is 79.1 degrees, which puts the ceiling at 3.14 T, before any direction is trained.
+00:01:06.271 --> 00:01:08.475
+Keep the change the same length, and tilt it.
 
 17
-00:01:22.247 --> 00:01:26.311
-A direction learned by DAS with cross-entropy lands near the top.
+00:01:08.875 --> 00:01:17.419
+Pointed more upward, the whole change already lifts the answer a lot, and the top isn't much higher: at sixty-five degrees, less than twice the whole.
 
 18
-00:01:26.711 --> 00:01:31.944
-On the test pairs it moves the answer 2.98 T, where the ceiling is 3.40 T.
+00:01:17.819 --> 00:01:23.774
+Tilt it toward sideways, and the whole change barely lifts the answer, while the top of the circle stays high.
 
 19
-00:01:32.344 --> 00:01:38.871
-It climbs by leaning toward the direction the answer reads, and it need not hold the sentiment any more cleanly to do so.
+00:01:24.174 --> 00:01:27.865
+At eighty-five degrees, the ceiling is more than six times the whole.
 
 20
-00:01:41.125 --> 00:01:45.902
-To first order, a part goes further than the whole only while the rest pulls the answer back.
+00:01:28.265 --> 00:01:31.428
+Our model sits at seventy-nine degrees, about three times.
 
 21
-00:01:46.302 --> 00:01:50.000
-How far it can go is set by the network, before anything is trained.
+00:01:32.881 --> 00:01:34.378
+This isn't just a picture.
+
+22
+00:01:34.778 --> 00:01:42.461
+Across thirteen models, the angle measured before any training predicts the largest effect a direction reaches, to within a few percent.
+
+23
+00:01:42.861 --> 00:01:51.415
+And DAS trained with cross-entropy lands close to that ceiling: 2.98 T on the test pairs, under a ceiling of 3.40.
+
+24
+00:01:52.869 --> 00:01:58.187
+How far a part can go is set by the network, through a single angle, before anything is trained.
