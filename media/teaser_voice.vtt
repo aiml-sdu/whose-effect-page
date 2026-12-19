@@ -1,61 +1,97 @@
 WEBVTT
 
 1
-00:00:01.050 --> 00:00:02.990
-Here is the paper's running example.
+00:00:00.750 --> 00:00:02.868
+Where does a language model keep a concept?
 
 2
-00:00:03.389 --> 00:00:06.477
-A small language model reads a positive movie review.
+00:00:03.268 --> 00:00:09.399
+One way to ask: copy part of its state from one input into another, and watch how far its answer moves.
 
 3
-00:00:06.877 --> 00:00:11.162
-We read its answer as the log odds of terrible over great, as the next word.
+00:00:11.952 --> 00:00:13.891
+Here is the paper's running example.
 
 4
-00:00:13.017 --> 00:00:17.030
-Now change two words: sweet becomes vile, and cherished becomes hated.
+00:00:14.291 --> 00:00:17.379
+A small language model reads a positive movie review.
 
 5
-00:00:17.430 --> 00:00:20.866
-The answer moves toward terrible, here by 6.78.
+00:00:17.779 --> 00:00:22.064
+We read its answer as the log odds of terrible over great, as the next word.
 
 6
-00:00:21.266 --> 00:00:22.624
-We call this distance T.
+00:00:23.919 --> 00:00:27.932
+Now change two words: sweet becomes vile, and cherished becomes hated.
 
 7
-00:00:24.675 --> 00:00:29.581
-Go back to the positive review, but copy in the model's whole last state from the changed run.
+00:00:28.332 --> 00:00:31.768
+The answer moves toward terrible, here by 6.78.
 
 8
-00:00:29.981 --> 00:00:31.864
-The answer moves by exactly T.
+00:00:32.168 --> 00:00:33.526
+We call this distance T.
 
 9
-00:00:33.916 --> 00:00:38.391
-Now copy only one direction of that state, a direction learned by DAS.
+00:00:35.577 --> 00:00:40.483
+Go back to the positive review, but copy in the model's whole last state from the changed run.
 
 10
-00:00:38.791 --> 00:00:42.810
-The answer moves 2.66 T, further than the whole state moved it.
+00:00:40.883 --> 00:00:42.766
+The answer moves by exactly T.
 
 11
-00:00:43.210 --> 00:00:51.958
-Over all 100 test pairs, DAS moves the answer 2.98 times as far as changing the review does, averaged over three runs.
+00:00:43.283 --> 00:00:48.692
+The copy learns nothing, so this is the network's own effect: what it does when the input changes.
 
 12
-00:00:54.810 --> 00:00:56.476
-The whole state contains the part.
+00:00:50.744 --> 00:00:55.219
+Now copy only one direction of that state, a direction learned by DAS.
 
 13
-00:00:56.876 --> 00:00:59.826
-Whose effect is the excess, the network's or the method's?
+00:00:55.619 --> 00:00:57.731
+The answer moves 2.66 T.
 
 14
-00:01:01.780 --> 00:01:07.277
-To first order, a part goes further than the whole only while the rest of the state pulls the answer back.
+00:00:58.619 --> 00:01:03.566
+The model is now more sure the movie is terrible than when it read the negative review itself.
 
 15
-00:01:07.677 --> 00:01:10.686
-Objectives that reward a larger effect choose such parts.
+00:01:03.966 --> 00:01:12.715
+Over all 100 test pairs, DAS moves the answer 2.98 times as far as changing the review does, averaged over three runs.
+
+16
+00:01:15.566 --> 00:01:18.246
+The whole state holds everything the direction holds.
+
+17
+00:01:18.646 --> 00:01:23.513
+Whose effect is the excess, the network's or that of the objective that trained the direction?
+
+18
+00:01:25.667 --> 00:01:31.017
+To first order, the effects of a part and of the rest of the change add up to the effect of the whole.
+
+19
+00:01:31.417 --> 00:01:34.593
+A part goes further only while the rest pulls the answer back.
+
+20
+00:01:36.547 --> 00:01:38.924
+How far a part can go is fixed by the network.
+
+21
+00:01:39.324 --> 00:01:42.102
+Where a learned part lands is chosen by its objective.
+
+22
+00:01:42.502 --> 00:01:46.474
+Aimed at what the whole state does, DAS loses most of its excess.
+
+23
+00:01:48.429 --> 00:01:52.050
+A larger learned effect is not, by itself, stronger evidence.
+
+24
+00:01:52.450 --> 00:01:55.376
+Before reading it as evidence, ask whose effect it is.

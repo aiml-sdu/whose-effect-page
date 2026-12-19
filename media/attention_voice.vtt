@@ -1,45 +1,73 @@
 WEBVTT
 
 1
-00:00:00.750 --> 00:00:04.852
-Inside the network, how does a learned direction go further than the whole state?
+00:00:00.750 --> 00:00:05.140
+Inside the network, the whole state of one cell no longer moves the answer by T.
 
 2
-00:00:06.604 --> 00:00:11.100
-Here is one position inside the network: the verb, cherished, at layer ten.
+00:00:05.540 --> 00:00:07.238
+What does a learned direction add there?
 
 3
-00:00:11.500 --> 00:00:20.459
-In the base run, one attention head in block twelve barely looks from the last position back to the verb, with 0.035 of its attention.
+00:00:08.991 --> 00:00:13.386
+Inside the network, the reference is G: whole-state patching of the same cell.
 
 4
-00:00:22.312 --> 00:00:24.648
-Copy the verb's whole state from the source run.
+00:00:13.786 --> 00:00:16.510
+Here the cell is the verb, cherished, at layer ten.
 
 5
-00:00:25.048 --> 00:00:30.760
-The answer moves only a little, 0.13 T, and the head's attention stays where it was.
+00:00:16.910 --> 00:00:25.868
+In the base run, one attention head in block twelve barely looks from the last position back to the verb, with 0.035 of its attention.
 
 6
-00:00:32.612 --> 00:00:36.896
-Now copy only one direction there, learned by DAS in its first run.
+00:00:27.721 --> 00:00:30.058
+Copy the verb's whole state from the source run.
 
 7
-00:00:37.296 --> 00:00:43.778
-The head turns to the verb, with 0.77 of its attention, and the answer moves 1.90 T.
+00:00:30.458 --> 00:00:34.741
+The answer moves only a little, 0.13 T: here, that is G.
 
 8
-00:00:45.632 --> 00:00:48.369
-Now hold every attention pattern at the base run's.
+00:00:35.141 --> 00:00:37.125
+The head's attention stays where it was.
 
 9
-00:00:48.769 --> 00:00:57.706
-The direction moves the answer only 0.09 T, less than the 0.14 T that whole-state patching keeps under the same freeze.
+00:00:38.977 --> 00:00:43.261
+Now copy only one direction there, learned by DAS in its first run.
 
 10
-00:01:01.159 --> 00:01:03.156
-Much of the excess goes through attention.
+00:00:43.661 --> 00:00:50.143
+The head turns to the verb, with 0.77 of its attention, and the answer moves 1.90 T.
 
 11
-00:01:03.556 --> 00:01:07.760
-The learned direction turns a head toward the verb, where whole-state patching leaves it.
+00:00:51.997 --> 00:00:54.734
+Now hold every attention pattern at the base run's.
+
+12
+00:00:55.134 --> 00:01:04.071
+The direction moves the answer only 0.09 T, less than the 0.14 T that whole-state patching keeps under the same freeze.
+
+13
+00:01:06.524 --> 00:01:17.630
+Across all 18,221 cells of the six smallest models, DAS with cross-entropy lies above G at 16,489.
+
+14
+00:01:18.030 --> 00:01:22.107
+Aimed at G, the same method does so at only 487.
+
+15
+00:01:22.507 --> 00:01:28.245
+And freezing every attention pattern removes 0.58 of the excess, summed over the cells.
+
+16
+00:01:30.399 --> 00:01:39.785
+Inside the network too, the objective decides how far a learned direction goes beyond the network's own effect, and much of that excess runs through attention.
+
+17
+00:01:41.739 --> 00:01:46.397
+So report a learned effect beside what whole-state patching gives at the same site.
+
+18
+00:01:46.797 --> 00:01:49.723
+Before reading it as evidence, ask whose effect it is.

@@ -11,7 +11,9 @@
 <meta property="og:url" content="https://aiml-sdu.github.io/whose-effect-page/">
 <meta property="og:image" content="https://aiml-sdu.github.io/whose-effect-page/media/teaser.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%231C1D20' stroke-width='2.5'/%3E%3Cpath d='M16 16 L29 9' stroke='%23E07A1F' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%231F2328%22/%3E%3Ccircle cx=%2216%22 cy=%2216.5%22 r=%2210.77%22 fill=%22none%22 stroke=%22%23FBFAF7%22 stroke-opacity=%22.78%22 stroke-width=%221.7%22/%3E%3Cpath d=%22M16 5.73 L26 12.5%22 stroke=%22%23E8685D%22 stroke-width=%221.7%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M6 20.5 L26 12.5%22 stroke=%22%2386ADEB%22 stroke-width=%222.2%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M6 20.5 L16 5.73%22 stroke=%22%23F28C28%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2216%22 cy=%225.73%22 r=%222.6%22 fill=%22%23F28C28%22/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="icon" href="media/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -135,13 +137,14 @@ pre { background: #fff; border: 1px solid var(--line); border-radius: 10px; font
 
 <section class="hero teaser">
   <div class="container is-max-desktop">
-    <video class="clip" playsinline controls preload="auto" poster="media/teaser.jpg?v=48bfa3ef"
-      data-voice="media/teaser_voice.mp4?v=21d55a6a" data-captions="media/teaser_voice.vtt?v=5b2ccd34" aria-label="One test pair of the running example: change the review, copy the whole last state, copy one direction of it learned by DAS, and how far the answer moves each time.">
-      <source src="media/teaser.mp4?v=056a0af5" type="video/mp4"></video>
+    <video class="clip" playsinline controls preload="auto" poster="media/teaser.jpg?v=1f58c74f"
+      data-voice="media/teaser_voice.mp4?v=778d9a03" data-captions="media/teaser_voice.vtt?v=5a99cb9b" aria-label="One test pair of the running example: change the review, copy the whole last state, copy one direction of it learned by DAS, and how far the answer moves each time; then what the paper finds.">
+      <source src="media/teaser.mp4?v=4f20cf8f" type="video/mp4"></video>
     <div class="content has-text-centered">
-      <p class="lead">A direction learned by DAS can move a language model's answer about three times as far as copying the
-        whole state does, though the whole state contains it. To first order, the network sets how far a part can go, and
-        the objective decides how much of that room it takes.</p>
+      <p class="lead">A direction learned by DAS can move a language model's answer about three times as far as the whole
+        state it lies in. To first order, the network sets how far such a part can go, and the objective that trains it
+        decides how much of that room it takes. A larger learned effect is therefore not, by itself, stronger
+        evidence.</p>
     </div>
   </div>
 </section>
@@ -151,8 +154,8 @@ pre { background: #fff; border: 1px solid var(--line); border-radius: 10px; font
     <a class="shortcut" href="#circle">
       <img src="media/circle.jpg" width="1920" height="1080" alt="The readout plane: the change from the base to the source, the part along DAS's direction ending near the top of a circle, and the rest at a right angle to it.">
       <div><span class="k">The geometry, in one picture</span>
-        <b>To first order, every part of the change ends on one circle. Its top is the ceiling, and a single angle sets how high it
-          lies.</b>
+        <b>To first order, every part of the change ends on one circle. Its top is the ceiling, and a single angle sets
+          how high it lies.</b>
         <span class="go">Watch the circle &darr;</span></div>
     </a>
   </div>
@@ -177,47 +180,31 @@ pre { background: #fff; border: 1px solid var(--line); border-radius: 10px; font
 
 <section class="section">
   <div class="container is-max-desktop content">
-    <h2 class="title is-3">How a patch is read</h2>
-    <p>Interpretability often asks where a language model keeps a concept. It runs the model on two inputs that differ in
-      that concept, copies part of the state from one run into the other, and watches how far the output moves.</p>
-    <div class="trio">
-      <div><span class="k">The whole</span><b>Whole-state patching</b> <span>Copy a site's whole state. It learns nothing,
-        so what it moves is the network's own doing.</span></div>
-      <div><span class="k">A part</span><b>Learned parts</b> <span>Methods such as distributed alignment search (DAS) learn
-        which part to copy, a direction or a subspace, by training it on the patched output.</span></div>
-      <div><span class="k">The reading</span><b>Bigger is cleaner</b> <span>A larger change counts as stronger evidence, so a
-        learned part that moves the output more than the whole seems to isolate the concept better.</span></div>
-    </div>
-    <p>Yet the whole contains the part. To first order, a part moves the answer further than the whole only when the rest
-      of the state moves it back. The paper asks whose effect that excess is, the network's or the method's.</p>
+    <h2 class="title is-3">Whose effect</h2>
+    <p>Interpretability has long had to ask how much of a finding belongs to the network and how much to the instrument
+      that found it. Activation patching seemed to answer that worry. It copies part of a model's state from one input
+      into another and watches how far the answer moves, and the copy itself learns nothing. Distributed alignment search
+      (DAS) brings learning back into the copy: it learns which part of the state to copy, often a single direction, and
+      trains that part so that the answer follows. Benchmarks then rank such methods by how far the answer moves.</p>
+    <p>Yet the whole state contains every part of it, and a learned direction can still move the answer further than the
+      whole. The paper asks whose effect that excess is, the network's or that of the objective that trained the
+      direction.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container is-max-desktop content">
     <h2 class="title is-3">A part that beats the whole</h2>
-    <p>Our running example: Qwen2.5-0.5B reads a movie review (the base run) and one of the opposite sentiment (the source
-      run). The answer is the log odds of the source label over the base label. At the readout, the model's last state
-      before it answers, copying the whole state from the source run into the base run (whole-state patching) moves the
-      answer exactly as far as changing the review does. We call that distance <i>T</i>. One direction of that state,
-      learned by DAS with cross-entropy, moves the answer 2.98&nbsp;<i>T</i>.</p>
+    <p>The running example is Qwen2.5-0.5B reading a movie review (the base run) and one of the opposite sentiment (the
+      source run). Its answer is the log odds of the source label over the base label. At the model's last state before it
+      answers, copying the whole state from the source run moves the answer exactly as far as changing the review does,
+      because the answer depends on the input only through that state (Proposition 1). We call that distance
+      <i>T</i>. It is the network's own effect, and every learned part can be read against it. One direction of the
+      same state, learned by DAS with cross-entropy, moves the answer 2.98&nbsp;<i>T</i>.</p>
     <figure class="fig">
       <picture><source media="(max-width: 600px)" srcset="media/puzzle_sq.svg"><img src="media/puzzle.svg" width="691" height="259" alt="Bars: whole-state patching 1.00 T, readout direction 1.00 T, difference of means 1.04 T, DAS with squared error aimed at T 1.02 T, DAS with cross-entropy 2.98 T, under the ceiling on these pairs, 3.40 T." loading="lazy"></picture>
-      <figcaption>The running example's readout: means over 100 test pairs, DAS as the mean of three runs, with the 95%
-        interval of cross-entropy. On these pairs the angle (79.8°) and the first-order effect of the whole
-        (1.02&nbsp;<i>T</i>) give a ceiling of 3.40&nbsp;<i>T</i>. The circle video's 3.14&nbsp;<i>T</i> is the
-        ceiling predicted from the training pairs.</figcaption>
-    </figure>
-    <p>A cut is a site that the answer depends on entirely. Two kinds are complete: the readout, and every position of one
-      layer when the two inputs align token by token. At a complete cut, whole-state patching moves the answer exactly as
-      far as changing the input does (Proposition 1), so there it is an exact reference. A single cell inside the network,
-      one position at one layer, is only a partial cut. There the network's own effect, <i>G</i>, has to be
-      measured.</p>
-    <figure class="fig">
-      <a class="zoom" href="media/fig_guide_a_nodes.svg" target="_blank" rel="noopener"><img src="media/fig_guide_a_nodes.svg" width="397" height="128" alt="The paper's Figure 2: one state at layer 2, all of layer 2, the readout, and a learned part inside the readout." loading="lazy"></a>
-      <figcaption><b>Paper, Figure 2.</b> The running example, means over the 100 test pairs. (a) One state at layer 2.
-        (b) All of layer 2, a complete cut. (c) The readout alone, also a complete cut. (d) Inside the readout, the part
-        along the direction learned by DAS, and the rest.</figcaption>
+      <figcaption>The running example at the last state, means over 100 test pairs, DAS as the mean of three runs. Only
+        the direction trained with cross-entropy goes far beyond the whole.</figcaption>
     </figure>
   </div>
 </section>
@@ -227,25 +214,23 @@ pre { background: #fff; border: 1px solid var(--line); border-radius: 10px; font
     <h2 class="title is-3">The network sets the ceiling</h2>
     <div class="facts">
       <div><span class="k">Parts add up</span><b><i>e</i><sub>part</sub> + <i>e</i><sub>rest</sub> = <i>e</i><sub>whole</sub></b>
-        <span>To first order, for any split of the change into orthogonal parts, where <i>e</i> is how far a patch moves
-          the answer. A part climbs above the whole only while the rest pulls the answer back.</span></div>
+        <span>To first order, for any split of the change into a part and the rest at right angles, with <i>e</i> how far
+          a patch moves the answer. A part goes further than the whole only while the rest pulls the answer
+          back.</span></div>
       <div><span class="k">One angle sets the top</span><b>ceiling = ½&nbsp;(1 + 1&nbsp;/&nbsp;cos&nbsp;θ)&nbsp;<i>e</i><sub>whole</sub></b>
-        <span>To first order, under one shared readout direction, where θ is the angle between the mean change and that
-          direction.</span></div>
+        <span>To first order, when the pairs share one readout direction, with θ the angle between it and the mean
+          change. The closer θ comes to a right angle, the higher the ceiling.</span></div>
     </div>
-    <video class="clip" playsinline controls preload="auto" poster="media/circle.jpg?v=814ccfc8"
-      data-voice="media/circle_voice.mp4?v=0c89d162" data-captions="media/circle_voice.vtt?v=e378ac84" aria-label="The readout plane of the running example: the part along one direction and the rest add up to the whole change; every part ends on the circle whose diameter is the change; its top is the ceiling, set by one angle; DAS lands near it.">
-      <source src="media/circle.mp4?v=529d7fed" type="video/mp4"></video>
-    <p>How far a part can climb is set by the network: the more of the change runs across the direction the answer reads,
-      the higher the ceiling relative to the whole. In the two-label cases of the thirteen models whose logits are not
-      capped (all but Gemma-2), the angle on the training pairs predicts the maximum effect on the test pairs to within a
-      median 2.0–5.3% per model, before any direction is trained.</p>
+    <video class="clip" playsinline controls preload="auto" poster="media/circle.jpg?v=d2dabe68"
+      data-voice="media/circle_voice.mp4?v=dd91d995" data-captions="media/circle_voice.vtt?v=ed563388" aria-label="The readout plane of the running example: the part along one direction and the rest add up to the whole change; every part ends on the circle whose diameter is the change; its top is the ceiling, set by one angle; DAS lands near it.">
+      <source src="media/circle.mp4?v=7b797757" type="video/mp4"></video>
+    <p>The ceiling is known before anything is trained. In the two-label cases of the thirteen models whose logits are
+      not capped, the angle measured on the training pairs predicts the largest effect on the test pairs to within a
+      median 2.0–5.3% per model.</p>
     <figure class="fig">
       <a class="zoom" href="media/fig_readout.png" target="_blank" rel="noopener"><img src="media/fig_readout.png" width="1875" height="1252" alt="The paper's Figure 4: every readout case, the ceiling predicted from the angle, and per-model medians." loading="lazy"></a>
-      <figcaption><b>Paper, Figure 4.</b> Effects on a log scale in (a) and (b). (a) All 1168 cases of the fourteen
-        models, ordered by their maximum effect. (b) The two-label cases of the thirteen uncapped models, ordered by θ,
-        with the ceiling predicted from it dashed, without the one case where the effect of DAS does not lie above zero.
-        (c) Medians per model.</figcaption>
+      <figcaption><b>Paper, Figure 4.</b> All 1168 readout cases of the fourteen models (a), the two-label
+        cases with the ceiling predicted from θ dashed (b), and medians per model (c).</figcaption>
     </figure>
   </div>
 </section>
@@ -253,71 +238,53 @@ pre { background: #fff; border: 1px solid var(--line); border-radius: 10px; font
 <section class="section">
   <div class="container is-max-desktop content">
     <h2 class="title is-3">The objective decides where it lands</h2>
-    <p>Which point of the circle a method reports is up to its objective. We retrain DAS at the readout of 1168
-      model–task cases in fourteen models, from the same starts, changing nothing but the objective.</p>
+    <p>Which point of that range a method reports is up to its objective. To see how much, we retrain DAS at the last
+      state of fourteen models, from the same starts, and change nothing but the objective.</p>
+    <video class="clip" playsinline controls preload="auto" poster="media/objective.jpg?v=1e55dfa2"
+      data-voice="media/objective_voice.mp4?v=55a0229f" data-captions="media/objective_voice.vtt?v=1ec59d9b" aria-label="On the same circle and from the same start, an objective that rewards effect climbs to the top and one aimed at T stops at T; then the measured values, the untrained difference of means, and how often each objective lies above T across the readout cases.">
+      <source src="media/objective.mp4?v=81817dcb" type="video/mp4"></video>
     <div class="stats">
-      <div><b>1103 <i>of</i> 1168</b> <span>readout cases in which DAS with cross-entropy lies above
+      <div><b>1103 <i>of</i> 1168</b><span>readout cases in which DAS with cross-entropy lies above
         <i>T</i></span></div>
-      <div><b>78 <i>of</i> 1124</b> <span>cases with room above <i>T</i> in which DAS, aimed at <i>T</i> by a squared
-        error, still lies above it</span></div>
-      <div><b>16,489 <i>of</i> 18,221</b> <span>cells inside six models in which DAS with cross-entropy lies above
-        the network's own effect there</span></div>
+      <div><b>78 <i>of</i> 1124</b><span>cases with room above <i>T</i> in which DAS aimed at <i>T</i> still lies
+        above it</span></div>
+      <div><b>16,489 <i>of</i> 18,221</b><span>cells inside six models in which cross-entropy lies above
+        the cell's own effect, <i>G</i>, against 487 aimed at <i>G</i></span></div>
     </div>
-    <video class="clip" playsinline controls preload="auto" poster="media/objective.jpg?v=d22a68df"
-      data-voice="media/objective_voice.mp4?v=8992740a" data-captions="media/objective_voice.vtt?v=d4b637fc" aria-label="On the same circle and from the same start, an objective that rewards effect climbs to the top and one aimed at T stops at T; then the measured values, and how often each lies above T across the readout cases.">
-      <source src="media/objective.mp4?v=a3d6c8f4" type="video/mp4"></video>
-    <div class="table-container">
-      <table class="table is-fullwidth">
-        <thead><tr><th>Objective</th><th>above <i>T</i>, of 1124 with room above <i>T</i></th><th>median per model</th></tr></thead>
-        <tbody>
-          <tr><td><span class="sw das"></span>Cross-entropy</td><td>1096</td><td>1.64–3.00&nbsp;<i>T</i></td></tr>
-          <tr><td><span class="sw dasl"></span>Squared error aimed at <i>T</i></td><td>78</td><td>0.94–0.99&nbsp;<i>T</i></td></tr>
-          <tr><td><span class="sw grey"></span>Divergence of Concept DAS (CDAS)</td><td>262</td><td>0.91–1.06&nbsp;<i>T</i></td></tr>
-          <tr><td><span class="sw dasd"></span>Mean-effect objective</td><td>1124</td><td>1.90–4.15&nbsp;<i>T</i></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">Rank-one DAS from the same three starts. The squared error is the mean of (<i>e</i> − <i>T</i>)² over
-      pairs; the divergence of CDAS is the Jensen–Shannon divergence to the source run's next-token distribution; the
-      mean-effect objective is the negative mean effect. Whole-state patching gives <i>T</i> exactly. Near the base run,
-      cross-entropy's two-label part rewards a larger weighted mean effect (Proposition 5); under one shared readout
-      direction, every minimiser of the squared error has mean effect <i>T</i> to first order.</p>
+    <p>A direction that no objective trains, the difference of means, lands near the network's own effect or below it.
+      So the excess is largely the objective's effect, not the network's.</p>
+  </div>
+</section>
 
-    <h3 class="title is-4">Inside the network, much of the excess goes through attention</h3>
-    <p>At a single cell, whole-state patching no longer gives <i>T</i>, so a learned direction is read against <i>G</i>,
-      whole-state patching of the same cell. At the verb of the running example, over its 100 test pairs, <i>G</i> is
-      0.09&nbsp;<i>T</i>, and the direction DAS learns there with cross-entropy moves the answer 0.86&nbsp;<i>T</i>, nearly
-      ten times as far. The video follows the 50 pairs whose source is negative, where the direction acts, with DAS's first run; on the other 50
-      it barely moves the answer, so the means over all 100 are smaller.</p>
-    <video class="clip" playsinline controls preload="auto" poster="media/attention.jpg?v=28ab172e"
-      data-voice="media/attention_voice.mp4?v=94e6f287" data-captions="media/attention_voice.vtt?v=8e6580d7" aria-label="One head's attention on the verb and how far the answer moves, under the base run, whole-state patching, DAS, and DAS with attention frozen.">
-      <source src="media/attention.mp4?v=bdec1ba6" type="video/mp4"></video>
-    <p>Over 18,221 cells of the six smallest models, cross-entropy DAS lies above <i>G</i> at 16,489. Freezing
-      every attention pattern removes 0.58 of its excess over <i>G</i>, summed over cells, while whole-state
-      patching keeps 0.90 of its own effect.</p>
+<section class="section">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">Inside the network</h2>
+    <p>Inside the network, a single cell is only part of what the answer depends on, so whole-state patching of the cell,
+      <i>G</i>, takes the place of <i>T</i>. At the verb of the running example, one learned direction moves the answer
+      nearly ten times as far as <i>G</i>, and the video follows how.</p>
+    <video class="clip" playsinline controls preload="auto" poster="media/attention.jpg?v=c55d42ac"
+      data-voice="media/attention_voice.mp4?v=ac8c93b7" data-captions="media/attention_voice.vtt?v=c70646f9" aria-label="One head's attention on the verb and how far the answer moves, under the base run, whole-state patching, DAS, and DAS with attention frozen; then every cell of six models.">
+      <source src="media/attention.mp4?v=c32fd5d2" type="video/mp4"></video>
+    <p>Freezing every attention pattern removes 0.58 of the excess of DAS over <i>G</i>, summed over the
+      18,221 cells, while whole-state patching keeps 0.90 of its own effect.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container is-max-desktop content">
     <h2 class="title is-3">What benchmarks reward</h2>
-    <p>CausalGym ranks methods by how far their patch moves the answer; RAVEL and MIB score most of their tasks by
-      interchange intervention accuracy. Read against whole-state patching:</p>
-    <ul>
-      <li><b>CausalGym.</b> In its published tables, DAS scores a median 2.1–3.1 times vanilla, its
-        whole-state patching, at each model size. In our rebuilt maps of six models, the lead of DAS over vanilla is all, or
-        nearly all, excess over what whole-state patching yields at the regions DAS chose.</li>
-      <li><b>Accuracy</b> shows only part of it. At the readout, cross-entropy DAS lies above <i>T</i> in 1103
-        of 1168 cases, and two-label accuracy shows it significantly above whole-state patching in
-        555.</li>
-      <li><b>A score above 100%</b> at a complete cut is more than the network does when the input changes. The published
-        109.8% of a sentiment direction is one such score, and our re-implementation cannot tell it from 100%.</li>
-    </ul>
+    <p>A method trained to move the answer is ranked by how far it moves the answer, so part of what the ranking measures
+      is the objective. CausalGym's published tables put DAS at a median 2.1–3.1 times vanilla, its
+      whole-state patching. In maps we rebuilt for six models, that lead is all, or nearly all, excess over what
+      whole-state patching gives at the regions DAS chose. Accuracy shows only part of such an excess. Cross-entropy DAS
+      lies above <i>T</i> in 1103 of 1168 readout cases, but two-label accuracy shows it significantly
+      above whole-state patching in only 555. A score above 100% at the last state, like the published 109.8%
+      of a sentiment direction, is more than the network does when the input changes, though our re-implementation
+      cannot tell that one from 100%.</p>
     <figure class="fig">
       <a class="zoom" href="media/fig_benchmarks.svg" target="_blank" rel="noopener"><img src="media/fig_benchmarks.svg" width="397" height="240" alt="The paper's Figure 8: CausalGym scores over vanilla, the rebuilt maps, and a sentiment direction." loading="lazy"></a>
-      <figcaption><b>Paper, Figure 8.</b> (a) CausalGym's published scores over those of vanilla, every task at every size.
-        (b) Our rebuilt maps in six models, with <i>G</i>*, whole-state patching of each cell in its best context (defined
-        below). (c) The sentiment direction re-implemented in seven models, with the published value.</figcaption>
+      <figcaption><b>Paper, Figure 8.</b> CausalGym's published scores over vanilla's (a), our rebuilt maps beside
+        whole-state patching (b), and the sentiment direction re-implemented in seven models (c).</figcaption>
     </figure>
   </div>
 </section>
@@ -325,15 +292,14 @@ pre { background: #fff; border: 1px solid var(--line); border-radius: 10px; font
 <section class="section">
   <div class="container is-max-desktop content">
     <h2 class="title is-3">Report a learned effect beside the network's own</h2>
+    <p>The paper's check takes three steps.</p>
     <ol>
-      <li>Measure <b><i>G</i>*</b>, whole-state patching of the cell in its best context: the other region of its layer,
-        chosen on the training pairs, that lets the cell add the most, or none if no region adds more than the cell alone.
-        At a complete cut, <i>G</i>* is <i>T</i>.</li>
-      <li>Read the cell from the intervals of <i>G</i>*, <i>e</i> and <i>e</i>&nbsp;−&nbsp;<i>G</i>*: below, within or
-        above <i>G</i>*; off-route, where <i>G</i>*'s interval does not lie above zero yet the direction moves the answer,
-        and further than <i>G</i>*; no evidence of use; or, where neither <i>G</i>* nor <i>e</i> lies above zero, no
-        reading.</li>
-      <li>Rerun the patch with attention frozen, to see whether the effect travels through attention.</li>
+      <li><b>Measure <i>G</i>*</b>, whole-state patching of the cell in its best context, together with the region of
+        its layer, chosen on the training pairs, that adds the most, if any does. At the last state, <i>G</i>* is
+        <i>T</i>.</li>
+      <li><b>Place the learned effect</b> below, within or above <i>G</i>*, from their intervals. Where <i>G</i>* shows
+        no effect but the direction moves the answer, the cell is off-route.</li>
+      <li><b>Freeze attention</b> and patch again, to see whether the effect travels through it.</li>
     </ol>
     <pre><code>from owneffect import OwnEffect
 
@@ -350,24 +316,19 @@ oe.report(layer=6, region=1,
   <div class="container is-max-desktop content">
     <h2 class="title is-3">Outlook <span class="tag is-warning is-light">our view</span></h2>
     <p>The paper settles how a learned part can exceed the whole and, to first order, where it can land and what decides
-      it. Whether a direction localises a variable is still open, and effect size alone cannot answer it. Where we think
-      the work should go:</p>
+      it. Whether a direction localises a variable is still open, and effect size alone cannot answer it.</p>
     <ul>
-      <li><b>Score localisation by what a patch leaves alone,</b> not by how far it moves the answer: other attributes,
-        other contexts, the network's own route.</li>
-      <li><b>Read learned effects against the network's own,</b> and aim the objective at it when the question is what the
-        network does. Inside the network, a squared error aimed at <i>G</i> already lands near <i>G</i>.</li>
-      <li><b>Expect the same inflation beyond DAS.</b> The range holds for any linear, orthogonal part, so any search that
-        keeps rewarding a larger effect should climb toward the ceiling. We expect effect-size leaderboards to reorder once
-        a score above whole-state patching is read as excess rather than as cleaner localisation.</li>
-      <li><b>Follow attention.</b> Much of the excess inside the network goes through attention, which a learned direction
-        can raise where whole-state patching leaves it low. Interventions that account for it are the next place to
-        look.</li>
-      <li><b>Audit claims the same way.</b> A claim that a direction is where a model represents a behaviour, in safety work
-        as elsewhere, should come with the network's own effect beside it.</li>
+      <li><b>Score localisation by what a patch leaves alone</b>, such as other attributes and other contexts, rather
+        than by how far it moves the answer.</li>
+      <li><b>Expect the same inflation beyond DAS.</b> The range holds for any linear, orthogonal part, so any search
+        that keeps rewarding a larger effect should climb toward the ceiling.</li>
+      <li><b>Follow attention.</b> Inside the network much of the excess runs through it, and interventions that
+        account for it are the next place to look.</li>
+      <li><b>Audit claims the same way.</b> A claim that a direction is where a model represents a behaviour, in safety
+        work as elsewhere, should come with the network's own effect beside it.</li>
     </ul>
-    <p class="closing">To first order, the network draws the circle, and the objective picks the point on it. A larger learned effect, on its
-      own, is not stronger evidence.</p>
+    <p class="closing">To first order, the network draws the circle, and the objective picks the point on it. Before a
+      learned effect is read as evidence, ask whose effect it is.</p>
   </div>
 </section>
 
@@ -386,13 +347,11 @@ oe.report(layer=6, region=1,
 
 <footer class="footer">
   <div class="container is-max-desktop content">
-    <p>Every number on this page is printed by the paper or read from its results files. The teaser shows the first test
-      pair of the running example, measured: the review verbatim, and the circles for states schematic. The videos of the
-      circle and of the objective draw the paper's first-order equations at the angle on the running example's training
-      pairs, with measured values marked as measured; the attention video shows measured means. Each video also comes
-      narrated, from a script written for listening that says what the on-screen words say, with captions; it is spoken by
-      <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a> (Apache 2.0), run locally. The outlook is the
-      authors' view, not a result of the paper.</p>
+    <p>Every number on this page is printed by the paper or read from its results files. The videos follow the running
+      example: the teaser and the attention video show measured values, and the circle and objective videos draw the
+      paper's first-order picture, with measured values marked as measured. Each video also comes narrated, with
+      captions, by <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a> (Apache 2.0), run locally. The
+      outlook is the authors' view, not a result of the paper.</p>
     <p>This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
       Commons Attribution-ShareAlike 4.0 International License</a>. It is adapted from the
       <a href="https://github.com/nerfies/nerfies.github.io">source code</a> of the <a href="https://nerfies.github.io">Nerfies</a> website.</p>

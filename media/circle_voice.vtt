@@ -21,53 +21,65 @@ Its height is how far it moves the answer: T.
 Moving sideways changes nothing, to first order.
 
 6
-00:00:21.539 --> 00:00:24.777
-Now copy only the part of the change along one direction, d.
+00:00:20.786 --> 00:00:29.464
+And this change runs almost sideways, at 79.1 degrees to the direction the answer reads, so little of its length lifts the answer.
 
 7
-00:00:25.177 --> 00:00:27.388
-Here that part moves the answer by two T.
+00:00:30.915 --> 00:00:34.153
+Now copy only the part of the change along one direction, d.
 
 8
-00:00:27.788 --> 00:00:31.944
-The rest of the change, at a right angle to it, pulls the answer back by T.
+00:00:34.553 --> 00:00:36.764
+Here that part moves the answer by two T.
 
 9
-00:00:32.344 --> 00:00:34.049
-Part and rest add up to the whole.
+00:00:37.164 --> 00:00:41.320
+The rest of the change, at a right angle to it, pulls the answer back by T.
 
 10
-00:00:35.404 --> 00:00:38.939
-Turn the direction, and the tip of the part runs around a circle.
+00:00:41.720 --> 00:00:43.425
+Part and rest add up to the whole.
 
 11
-00:00:41.254 --> 00:00:46.594
-Its diameter is the change itself, because the part and the rest always meet at a right angle.
+00:00:44.430 --> 00:00:51.006
+A part's effect is the product of two amounts: how much of the change it carries, and how much the answer reads along it.
 
 12
-00:00:47.846 --> 00:00:49.952
-The highest point of the circle is the ceiling.
+00:00:51.406 --> 00:00:54.941
+Turn the direction, and the tip of the part runs around a circle.
 
 13
-00:00:50.352 --> 00:00:55.973
-How high it lies depends on one angle, theta, between the change and the direction the answer reads.
+00:00:57.606 --> 00:01:02.947
+Its diameter is the change itself, because the part and the rest always meet at a right angle.
 
 14
-00:00:56.373 --> 00:01:04.567
-On the training pairs theta is 79.1 degrees, which puts the ceiling at 3.14 T, before any direction is trained.
+00:01:04.198 --> 00:01:06.305
+The highest point of the circle is the ceiling.
 
 15
-00:01:05.920 --> 00:01:09.984
-A direction learned by DAS with cross-entropy lands near the top.
+00:01:06.705 --> 00:01:12.301
+How high it lies depends on that angle, theta, between the change and the direction the answer reads.
 
 16
-00:01:10.384 --> 00:01:15.617
-On the test pairs it moves the answer 2.98 T, where the ceiling is 3.40 T.
+00:01:12.701 --> 00:01:20.894
+On the training pairs theta is 79.1 degrees, which puts the ceiling at 3.14 T, before any direction is trained.
 
 17
-00:01:17.871 --> 00:01:22.648
-To first order, a part goes further than the whole only while the rest pulls the answer back.
+00:01:22.247 --> 00:01:26.311
+A direction learned by DAS with cross-entropy lands near the top.
 
 18
-00:01:23.048 --> 00:01:25.191
-How far it can go is set by the network.
+00:01:26.711 --> 00:01:31.944
+On the test pairs it moves the answer 2.98 T, where the ceiling is 3.40 T.
+
+19
+00:01:32.344 --> 00:01:38.871
+It climbs by leaning toward the direction the answer reads, and it need not hold the sentiment any more cleanly to do so.
+
+20
+00:01:41.125 --> 00:01:45.902
+To first order, a part goes further than the whole only while the rest pulls the answer back.
+
+21
+00:01:46.302 --> 00:01:50.000
+How far it can go is set by the network, before anything is trained.
