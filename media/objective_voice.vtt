@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.750 --> 00:00:03.513
+Which point of the circle does a learned direction reach?
+
+2
+00:00:05.066 --> 00:00:09.116
+The network fixes the circle, so it fixes where a learned direction can go.
+
+3
+00:00:09.516 --> 00:00:13.416
+Two objectives start from the same direction, whose effect is near zero.
+
+4
+00:00:14.768 --> 00:00:18.892
+One objective keeps rewarding a larger mean effect, and climbs to the top.
+
+5
+00:00:19.292 --> 00:00:22.122
+The other aims the mean effect at T, and stops there.
+
+6
+00:00:23.375 --> 00:00:29.889
+Measured on the test pairs, the mean-effect objective reaches 3.22 T in one run, near the ceiling.
+
+7
+00:00:30.289 --> 00:00:34.333
+Cross-entropy, which DAS uses, reaches 2.98 T.
+
+8
+00:00:34.733 --> 00:00:42.216
+A squared error aimed at T, taken pair by pair, is neither pure kind, yet it lands at 1.02 T, close to T.
+
+9
+00:00:43.472 --> 00:00:53.719
+Across the readout cases of fourteen models with room above T, cross-entropy lies above T in 1,096 of 1,124.
+
+10
+00:00:54.119 --> 00:00:58.564
+With a squared error aimed at T, the same method does so in only 78.
+
+11
+00:01:00.516 --> 00:01:01.963
+The network sets the circle.
+
+12
+00:01:02.363 --> 00:01:05.551
+The objective decides where on it a learned direction lands.

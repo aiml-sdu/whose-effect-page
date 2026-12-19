@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.750 --> 00:00:04.036
+How can a part of a state move the answer further than the whole state?
+
+2
+00:00:05.589 --> 00:00:08.339
+Each point here is a possible last state of the model.
+
+3
+00:00:08.739 --> 00:00:13.680
+The arrow is the change in the model's last state, from the base review to the source review.
+
+4
+00:00:14.080 --> 00:00:16.598
+Its height is how far it moves the answer: T.
+
+5
+00:00:17.300 --> 00:00:20.086
+Moving sideways changes nothing, to first order.
+
+6
+00:00:21.539 --> 00:00:24.777
+Now copy only the part of the change along one direction, d.
+
+7
+00:00:25.177 --> 00:00:27.388
+Here that part moves the answer by two T.
+
+8
+00:00:27.788 --> 00:00:31.944
+The rest of the change, at a right angle to it, pulls the answer back by T.
+
+9
+00:00:32.344 --> 00:00:34.049
+Part and rest add up to the whole.
+
+10
+00:00:35.404 --> 00:00:38.939
+Turn the direction, and the tip of the part runs around a circle.
+
+11
+00:00:41.254 --> 00:00:46.594
+Its diameter is the change itself, because the part and the rest always meet at a right angle.
+
+12
+00:00:47.846 --> 00:00:49.952
+The highest point of the circle is the ceiling.
+
+13
+00:00:50.352 --> 00:00:55.973
+How high it lies depends on one angle, theta, between the change and the direction the answer reads.
+
+14
+00:00:56.373 --> 00:01:04.567
+On the training pairs theta is 79.1 degrees, which puts the ceiling at 3.14 T, before any direction is trained.
+
+15
+00:01:05.920 --> 00:01:09.984
+A direction learned by DAS with cross-entropy lands near the top.
+
+16
+00:01:10.384 --> 00:01:15.617
+On the test pairs it moves the answer 2.98 T, where the ceiling is 3.40 T.
+
+17
+00:01:17.871 --> 00:01:22.648
+To first order, a part goes further than the whole only while the rest pulls the answer back.
+
+18
+00:01:23.048 --> 00:01:25.191
+How far it can go is set by the network.

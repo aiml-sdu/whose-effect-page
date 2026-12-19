@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:01.050 --> 00:00:02.990
+Here is the paper's running example.
+
+2
+00:00:03.389 --> 00:00:06.477
+A small language model reads a positive movie review.
+
+3
+00:00:06.877 --> 00:00:11.162
+We read its answer as the log odds of terrible over great, as the next word.
+
+4
+00:00:13.017 --> 00:00:17.030
+Now change two words: sweet becomes vile, and cherished becomes hated.
+
+5
+00:00:17.430 --> 00:00:20.866
+The answer moves toward terrible, here by 6.78.
+
+6
+00:00:21.266 --> 00:00:22.624
+We call this distance T.
+
+7
+00:00:24.675 --> 00:00:29.581
+Go back to the positive review, but copy in the model's whole last state from the changed run.
+
+8
+00:00:29.981 --> 00:00:31.864
+The answer moves by exactly T.
+
+9
+00:00:33.916 --> 00:00:38.391
+Now copy only one direction of that state, a direction learned by DAS.
+
+10
+00:00:38.791 --> 00:00:42.810
+The answer moves 2.66 T, further than the whole state moved it.
+
+11
+00:00:43.210 --> 00:00:51.958
+Over all 100 test pairs, DAS moves the answer 2.98 times as far as changing the review does, averaged over three runs.
+
+12
+00:00:54.810 --> 00:00:56.476
+The whole state contains the part.
+
+13
+00:00:56.876 --> 00:00:59.826
+Whose effect is the excess, the network's or the method's?
+
+14
+00:01:01.780 --> 00:01:07.277
+To first order, a part goes further than the whole only while the rest of the state pulls the answer back.
+
+15
+00:01:07.677 --> 00:01:10.686
+Objectives that reward a larger effect choose such parts.

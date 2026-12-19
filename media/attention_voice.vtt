@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.750 --> 00:00:04.852
+Inside the network, how does a learned direction go further than the whole state?
+
+2
+00:00:06.604 --> 00:00:11.100
+Here is one position inside the network: the verb, cherished, at layer ten.
+
+3
+00:00:11.500 --> 00:00:20.459
+In the base run, one attention head in block twelve barely looks from the last position back to the verb, with 0.035 of its attention.
+
+4
+00:00:22.312 --> 00:00:24.648
+Copy the verb's whole state from the source run.
+
+5
+00:00:25.048 --> 00:00:30.760
+The answer moves only a little, 0.13 T, and the head's attention stays where it was.
+
+6
+00:00:32.612 --> 00:00:36.896
+Now copy only one direction there, learned by DAS in its first run.
+
+7
+00:00:37.296 --> 00:00:43.778
+The head turns to the verb, with 0.77 of its attention, and the answer moves 1.90 T.
+
+8
+00:00:45.632 --> 00:00:48.369
+Now hold every attention pattern at the base run's.
+
+9
+00:00:48.769 --> 00:00:57.706
+The direction moves the answer only 0.09 T, less than the 0.14 T that whole-state patching keeps under the same freeze.
+
+10
+00:01:01.159 --> 00:01:03.156
+Much of the excess goes through attention.
+
+11
+00:01:03.556 --> 00:01:07.760
+The learned direction turns a head toward the verb, where whole-state patching leaves it.
