@@ -1,7 +1,6 @@
-# Whose Effect Is It?: project page
+# Whose Effect Is It? How Objectives Inflate Learned Subspace Interventions
 
-Project page for *Whose Effect Is It? How Objectives Inflate Learned Subspace Interventions* (Toygar Tanyel, Serkan Ayvaz;
-arXiv 2611.05033), served at https://aiml-sdu.github.io/whose-effect-page/.
+The project page of the paper by Toygar Tanyel and Serkan Ayvaz (arXiv 2611.05033), served at https://aiml-sdu.github.io/whose-effect-page/.
 
 This repository holds the built static page: `index.html`, its Markdown version `index.md`, and `media/` (four short
 videos, each silent with its words on screen and narrated with captions, their poster frames, and figures). Every number
