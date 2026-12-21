@@ -4,7 +4,7 @@
 
 Toygar Tanyel, Serkan Ayvaz
 
-Centre for Industrial Software, University of Southern Denmark
+University of Southern Denmark
 
 A direction learned in a language model's state can move its answer further than the whole state does. The excess is largely the objective's effect, not the network's.
 
@@ -14,7 +14,7 @@ Interpretability often locates concepts by copying part of a language model's st
 
 ## Whose effect
 
-Interpretability has long had to ask how much of a finding belongs to the network and how much to the instrument that found it. Activation patching seemed to answer that worry. It copies part of a model's state from one input into another and watches how far the answer moves, and the copy itself learns nothing. Distributed alignment search (DAS) brings learning back into the copy: it learns which part of the state to copy, often a single direction, and trains that part so that the answer follows. Benchmarks then rank such methods by how far the answer moves.
+A common question in interpretability is where a language model holds the information that its answer depends on. Activation patching is one way to answer it. It copies part of a model's state from one input into another and watches how far the answer moves, and the copy itself learns nothing. Distributed alignment search (DAS) brings learning back into the copy: it learns which part of the state to copy, often a single direction, and trains that part so that the answer follows. Benchmarks then rank such methods by how far the answer moves.
 
 Yet the whole state contains every part of it, and a learned direction can still move the answer further than the whole. The paper asks whose effect that excess is, the network's or that of the objective that trained the direction.
 
